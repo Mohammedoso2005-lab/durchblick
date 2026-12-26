@@ -1,16 +1,58 @@
 [
 {
-"titel": "CT Schädel (Fall 1)",
+"titel": "CT Schädel",
 "text": "Anonymisierte Dünnschicht-CT einer 70-jährigen Frau, Weichteil- und Knochenkernel (Datei kopf_weichteil.hu, kopf_knochen.hu). Region: Schädel. Befund im Datensatz: kein Kopfbefund dokumentiert, Tumorerkrankung (Melanom) an anderer Stelle. Bearbeitet: gerade ausgerichtet, auf 0,5 × 0,5 × 1 mm gemittelt, Tisch außerhalb des Kopfes entfernt. Das Gesicht wurde vom Archiv entfernt.",
 "quelle": "National Cancer Institute CPTAC: CPTAC-CM, The Cancer Imaging Archive, Patient C3L-06715, bezogen über NCI Imaging Data Commons",
 "url": "https://doi.org/10.7937/k9/tcia.2018.odu24gze",
 "lizenz": "CC BY 4.0"
 },
 {
-"titel": "Röntgen Hand",
-"text": "CT der rechten Hand einer 59-jährigen Körperspenderin (hand.vol, hand.haut, hand.netz). Region: Hand mit Handgelenk. Befund im Datensatz: keiner dokumentiert. Bearbeitet: in Knochengruppen zerlegt, Finger rechnerisch gestreckt, Gelenkspalte neu gesetzt, linke Hand gespiegelt. Jedes Röntgenbild wird aus diesen Daten berechnet. Die Patientin im Spiel ist erfunden.",
-"quelle": "National Library of Medicine, Visible Human Project, bezogen über NCI Imaging Data Commons",
-"url": "https://doi.org/10.5281/zenodo.24544425",
+"titel": "CT Thorax nativ",
+"text": "Anonymisierte CT-Aufnahme (Datei lunge.hu). Region: Thorax nativ, Alter und Geschlecht im Datensatz nicht angegeben. Befund: Lungenrundherd, in den Daten von Radiologen eingezeichnet. Bearbeitet: auf den Untersuchungsbereich zugeschnitten, umgerechnet auf gleichmäßige Bildpunkte, Werte in Stufen von 4 HE gespeichert. Das scharfe Bild (harter Kernel) berechnet das Spiel aus denselben Daten. Person und Geschichte im Spiel sind erfunden.",
+"quelle": "The Cancer Imaging Archive, Sammlung LIDC-IDRI, Patient LIDC-IDRI-0655, bezogen über NCI Imaging Data Commons",
+"url": "https://doi.org/10.7937/k9/tcia.2015.lo9ql9sx",
+"lizenz": "CC BY 3.0"
+},
+{
+"titel": "CT Lendenwirbelsäule",
+"text": "Anonymisierte CT-Aufnahme (Datei lws.hu). Region: Lendenwirbelsäule nativ, 57 J., weiblich. Befund: Wirbelmetastase. Bearbeitet: auf den Untersuchungsbereich zugeschnitten, umgerechnet auf gleichmäßige Bildpunkte, Werte in Stufen von 4 HE gespeichert. Das scharfe Bild (harter Kernel) berechnet das Spiel aus denselben Daten. Person und Geschichte im Spiel sind erfunden.",
+"quelle": "The Cancer Imaging Archive, Sammlung Spine-Mets-CT-SEG, Patient 13641, bezogen über NCI Imaging Data Commons",
+"url": "https://doi.org/10.7937/kh36-ds04",
+"lizenz": "CC BY 4.0"
+},
+{
+"titel": "CT Thorax mit Kontrastmittel",
+"text": "Anonymisierte CT-Aufnahme (Datei pneumonie.hu). Region: Thorax mit Kontrastmittel, 25 J., weiblich. Befund: COVID-19-Pneumonie. Die Lage der Herde haben wir selbst am Bild bestimmt, noch nicht fachlich geprüft. Bearbeitet: auf den Untersuchungsbereich zugeschnitten, umgerechnet auf gleichmäßige Bildpunkte, Werte in Stufen von 4 HE gespeichert. Das scharfe Bild (harter Kernel) berechnet das Spiel aus denselben Daten. Person und Geschichte im Spiel sind erfunden.",
+"quelle": "The Cancer Imaging Archive, Sammlung COVID-19-AR, Patient COVID-19-AR-16434363, bezogen über NCI Imaging Data Commons",
+"url": "https://doi.org/10.7937/tcia.2020.py71-5978",
+"lizenz": "CC BY 4.0"
+},
+{
+"titel": "CT Nieren",
+"text": "Anonymisierte CT-Aufnahme (Datei niere.hu). Region: Abdomen, arterielle Phase, 35 J., weiblich. Befund: Nierentumor, im Datensatz eingezeichnet. Bearbeitet: auf den Untersuchungsbereich zugeschnitten, umgerechnet auf gleichmäßige Bildpunkte, Werte in Stufen von 4 HE gespeichert. Das scharfe Bild (harter Kernel) berechnet das Spiel aus denselben Daten. Person und Geschichte im Spiel sind erfunden.",
+"quelle": "The Cancer Imaging Archive, Sammlung C4KC-KiTS, Patient KiTS-00059, bezogen über NCI Imaging Data Commons",
+"url": "https://doi.org/10.7937/tcia.2019.ix49e8nx",
+"lizenz": "CC BY 3.0"
+},
+{
+"titel": "CT Oberbauch",
+"text": "Anonymisierte CT-Aufnahme (Datei leber.hu). Region: Oberbauch, portalvenös, 51 J., männlich. Befund: Lebermetastasen, im Datensatz eingezeichnet. Bearbeitet: auf den Untersuchungsbereich zugeschnitten, umgerechnet auf gleichmäßige Bildpunkte, Werte in Stufen von 4 HE gespeichert. Das scharfe Bild (harter Kernel) berechnet das Spiel aus denselben Daten. Person und Geschichte im Spiel sind erfunden.",
+"quelle": "The Cancer Imaging Archive, Sammlung Colorectal-Liver-Metastases, Patient CRLM-CT-1026, bezogen über NCI Imaging Data Commons",
+"url": "https://doi.org/10.7937/qxk2-qg03",
+"lizenz": "CC BY 4.0"
+},
+{
+"titel": "CT-Angiografie Bauch und Becken",
+"text": "Anonymisierte CT-Aufnahme (Datei gefaesse.hu). Region: Bauch und Becken, arterielle Phase, 70 J., weiblich. Befund: Kein Gefäßbefund im Datensatz dokumentiert. Bearbeitet: auf den Untersuchungsbereich zugeschnitten, umgerechnet auf gleichmäßige Bildpunkte, Werte in Stufen von 4 HE gespeichert. Das scharfe Bild (harter Kernel) berechnet das Spiel aus denselben Daten. Person und Geschichte im Spiel sind erfunden.",
+"quelle": "The Cancer Imaging Archive, Sammlung CPTAC-CM, Patient C3L-06715, bezogen über NCI Imaging Data Commons",
+"url": "https://doi.org/10.7937/k9/tcia.2018.odu24gze",
+"lizenz": "CC BY 4.0"
+},
+{
+"titel": "CT Pankreas",
+"text": "Anonymisierte CT-Aufnahme (Datei pankreas.hu). Region: Oberbauch, venöse Phase, 66 J., männlich. Befund: Pankreaskarzinom (Sammlung für Pankreastumoren). Bearbeitet: auf den Untersuchungsbereich zugeschnitten, umgerechnet auf gleichmäßige Bildpunkte, Werte in Stufen von 4 HE gespeichert. Das scharfe Bild (harter Kernel) berechnet das Spiel aus denselben Daten. Person und Geschichte im Spiel sind erfunden.",
+"quelle": "The Cancer Imaging Archive, Sammlung CPTAC-PDA, Patient C3L-02112, bezogen über NCI Imaging Data Commons",
+"url": "https://doi.org/10.7937/k9/tcia.2018.sc20fo18",
 "lizenz": "CC BY 4.0"
 },
 {

@@ -1,9 +1,22 @@
 # DURCHBLICK
 
-3D-Simulator für MTR. Du läufst als MTR durch die Radiologie, holst deine Patientin ab, lagerst sie und fährst am CT eine echte Untersuchung.
-Die CT-Bilder sind echte, anonyme Patientendaten. Es ist keine Anatomie gezeichnet.
+3D-Simulator für das CT. Du arbeitest als MTR: Anforderung prüfen, Person abholen, lagern, Topogramm und Aufnahme fahren, alle Bilder selbst rekonstruieren, die Auffälligkeit finden und melden.
+Die CT-Bilder sind echte, anonyme Patientendaten. Es ist keine Anatomie gezeichnet. Namen und Geschichten der Personen sind erfunden.
 
-**Stand:** Stufe A (Flur, Wartebereich, CT-Raum, Schaltraum, ein Fall „CT Schädel nativ“). Siehe [FORTSCHRITT.md](FORTSCHRITT.md).
+## Acht Fälle, je drei Schwierigkeiten
+
+| Level | Untersuchung | Anlass |
+|---|---|---|
+| 1 | CT Thorax nativ | Schatten auf der Lunge |
+| 2 | CT Schädel nativ | Sturz mit Blutverdünner |
+| 3 | CT Lendenwirbelsäule | Rückenschmerz nach Krebs |
+| 4 | CT Thorax mit Kontrastmittel | Fieber und Atemnot |
+| 5 | CT Nieren | Blut im Urin |
+| 6 | CT Oberbauch | Kontrolle nach Darmkrebs |
+| 7 | CT-Angiografie Bauch und Becken | Beinschmerz beim Gehen |
+| 8 | CT Oberbauch, Pankreas | Gelbsucht und Gewichtsverlust |
+
+**Geführt** zeigt jeden Schritt an, auch ohne Vorwissen. **Selbstständig** nennt nur die Aufträge, dafür kommen Auffälligkeiten dazu. **Prüfung** läuft ohne Hilfe. Für jeden Fall gibt es Erfahrung, damit steigst du vom Azubi zur leitenden Fachkraft auf.
 
 ## Starten
 
@@ -19,6 +32,7 @@ Es gibt keinen Bauschritt.
 | Laufen | Links ziehen | W A S D |
 | Umsehen | Rechts ziehen | Maus ziehen |
 | Handeln | Gelber Knopf | E oder Enter |
+| Von selbst hinlaufen (geführt) | „Hinlaufen“ | – |
 | Pause | Knopf oben rechts | Esc |
 
 ## Hinweise

@@ -44,6 +44,8 @@ export class Figur{
     const bb=new T.Box3().setFromObject(m); f.h=bb.max.y; f.mixer=new T.AnimationMixer(m); f.acts={}; f.cur=null; f.ik={L:{w:0,to:0,p:V(),dir:null},R:{w:0,to:0,p:V(),dir:null}}; f.head={yaw:0,pitch:0,roll:0,w:1}; f.blink=2+Math.random()*3; f.speak=0; f.smile=0; f.t=Math.random()*9; f.vel=0;
     return f;
   }
+  // Figur samt Texturen aus dem Speicher nehmen
+  weg(){ this.obj.removeFromParent(); this.mixer.stopAllAction(); for(const m of this.mats){ for(const t of [m.map,m.normalMap]) if(t){ t.dispose(); for(const k in texc) if(texc[k]===t) delete texc[k]; } m.dispose(); } for(const o of this.meshes) o.geometry.dispose(); delete files[this.id]; }
   act(n){ if(!this.acts[n]) this.acts[n]=this.mixer.clipAction(makeClip(this.lib,n,this.kY)); return this.acts[n]; }
   play(n,{fade=.3,loop=true,speed=1,at=0}={}){
     if(this.curN===n&&loop){ this.cur.timeScale=speed; return; } const a=this.act(n); a.reset(); a.timeScale=speed; a.setLoop(loop?T.LoopRepeat:T.LoopOnce); a.clampWhenFinished=true; a.time=at; a.enabled=true; a.setEffectiveWeight(1); a.play();

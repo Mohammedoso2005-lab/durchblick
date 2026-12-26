@@ -1,42 +1,41 @@
 # Fortschritt
 
-**Stand 26.12.2026:** Stufe A fertig, aus Stufe B die Hand. Dazu der Rekonstruktionsplatz für CT mit drei Übungen.
-Als Nächstes: weitere Rekonstruktionsübungen (Wirbelsäule, Thorax, Becken, Gelenke, Gefäße), danach Thorax p.a.
+**Stand 26.12.2026:** Das Spiel ist jetzt ein reines CT-Spiel mit acht Fällen, Levelsystem und drei Schwierigkeiten. Der Röntgenteil liegt in `archiv/roentgen/` und wird nicht geladen.
 
-| Stufe | Inhalt | Stand |
+| Bereich | Inhalt | Stand |
 |---|---|---|
-| A | Flur, CT-Raum, Schaltraum, MTR, ein Patient, CT Schädel | fertig |
-| B | Röntgenraum mit Hand und Thorax p.a. | Hand spielbar, Thorax offen |
-| Rekonstruktion | Schädel (Pflicht im CT-Fall), Felsenbein, Nasennebenhöhlen | spielbar, übrige Übungen offen |
-| C | Weitere Röntgenaufnahmen | offen |
-| D | Weitere CTs und Kontrastmittel | offen |
-| E | Karriere, Notfälle, Feinschliff | offen |
+| Fälle | Thorax, Schädel, Lendenwirbelsäule, Thorax mit KM, Nieren, Leber, CT-Angiografie, Pankreas | alle spielbar |
+| Schwierigkeit | Geführt, Selbstständig, Prüfung | je Fall |
+| Karriere | 13 Level, 6 Ränge, Sterne, Freischalten | fertig |
+| Kontrastmittel | Fragen, Laborwerte, Zugang, Paravasat, Menge, Fluss, Zeitpunkt | fertig |
+| Rekonstruktion | Pflicht in jedem Fall, dazu freie Übungen | fertig |
 
 ## Offene Probleme
 
 - Nicht auf echtem iPhone oder iPad getestet.
-- Sollwerte der Rekonstruktion stehen in `docs/CT_SOLLWERTE.md` (CT-Leitlinie der Bundesärztekammer, 2023). OM-Linie, harter Gaumen und Bogengangsebene sind im Datensatz selbst ausgemessen und nicht fachlich geprüft.
-- Röntgen Stufe 4 mit Gips oder Kind fehlt: Dafür gibt es noch keine echten, frei lizenzierten Daten.
-- Poly Haven war gesperrt. Materialien sind deshalb selbst erstellt.
-- Dem Datensatz fehlt das Gesicht (Anonymisierung). Das Spiel sagt das dazu.
-- Vereinzelt feine dunkle Striche an Wandstößen.
-- Pult auf dem iPhone quer ist eng, die Reihe scrollt.
-- Es gibt erst eine Patientin, mit vier Varianten der Anforderung.
+- Akute Hirnblutung, Schlaganfall und Polytrauma fehlen. Dafür haben wir keine frei lizenzierten Daten gefunden, die von hier erreichbar sind.
+- Allergische Reaktion während der Untersuchung ist nicht spielbar. Das Risiko wird vorher erfragt und geklärt.
+- Die Bilder zeigen immer die richtige Kontrastmittelphase, auch wenn du die falsche wählst. Das Spiel sagt das in der Auswertung.
+- Diagnostische Referenzwerte stammen aus Sekundärquellen (`docs/CT_SOLLWERTE.md`).
+- Lage der Pneumonie-Herde, OM-Linie, harter Gaumen und Bogengangsebene haben wir selbst am Bild bestimmt. Keine Fachperson hat sie geprüft.
+- Anatomische Namen (Deutsch und Latein) gibt es erst beim Schädel.
+- Körperdaten sind auf rund 1 bis 1,3 mm verkleinert, der harte Kernel ist berechnet. Beides ist gröber als am echten Gerät.
+- Dem Schädel fehlt das Gesicht (Anonymisierung). Das Spiel sagt das dazu.
 
 ## Aufbau
 
 | Pfad | Inhalt |
 |---|---|
-| `js/main.js` | Start, Menü, Eingabe, Bildschleife |
-| `js/spiel.js` | Ablauf, Figuren, Kamera, Interaktionen |
-| `js/world.js` | Räume laden, Licht, Türen, Kollision, Wegsuche |
-| `js/chars.js` | Figuren, Animation, Arme und Beine |
-| `js/ct.js`, `ctworker.js` | CT-Volumen, Schichten, Artefakte, Topogramm |
-| `js/viewer.js`, `konsole.js`, `pult.js` | Betrachter, Aufnahmekonsole, Pult |
-| `js/mpr_kern.js`, `mpr_wert.js`, `mpr_platz.js` | Rekonstruktion: Rechnung, Bewertung, Arbeitsplatz |
-| `js/mpr_kopf.js`, `mpr_menue.js` | Aufträge Schädel, Felsenbein, Nebenhöhlen; Übungsmenü (Liste `UEB`) |
-| `js/roe_*.js` | Röntgen Hand: Berechnung, Pult, Betrachter, Fall, Bewertung |
-| `js/fall_ct_kopf.js` | Falldaten und Bewertung |
+| `js/main.js` | Start, Menü, Fallübersicht, Eingabe, Bildschleife |
+| `js/spiel.js` | Ablauf, Gespräche, Figuren, Kamera, Auswertung |
+| `js/faelle.js` | Alle Fälle als Daten: Person, Anforderung, Protokoll, Serien, Befund |
+| `js/fall.js` | Regeln: Dosis, Bildfehler, Führung, Punkte |
+| `js/karriere.js` | Erfahrung, Level, Rang, Freischalten |
+| `js/konsole.js`, `pult.js`, `injektor.js` | RIS, Aufnahmekonsole, Pult, Injektor |
+| `js/viewer2.js` | Bildbetrachter und Topogramm |
+| `js/ct.js`, `ctv.js`, `ctworker.js` | CT-Volumen laden: Schädel, Körper |
+| `js/mpr_*.js` | Rekonstruktion: Rechnung, Bewertung, Arbeitsplatz, Übungen |
+| `js/world.js`, `chars.js`, `schilder.js` | Räume, Figuren, Schilder und Monitore |
 | `tools/` | Räume (Blender), Lichtkarten, Figuren, CT-Daten erzeugen |
 | `tools/test/` | Testspieler und Prüfungen |
 
@@ -46,20 +45,22 @@ Koordinaten: x Ost, y oben, z Süd. Flur z 0 bis 3, CT-Raum x −1 bis 6 und z �
 
 ```
 python tools/world.py AUS 96 2048            # Licht berechnen, je Raum etwa 7 min (nur einer: zone=flur)
-python tools/world.py AUS 1 2048 nobake export
+python tools/world.py AUS 1 2048 nobake export   # nur mit unverändertem world.py seit dem Backen!
 python tools/lightmaps.py AUS assets/world
 node tools/pack.mjs AUS/welt.glb assets/world/welt.glb
 cp AUS/welt.json assets/world/
 ```
 
+Wichtig: Nach jeder Änderung an der Geometrie eines Raums muss sein Licht neu berechnet werden. Sonst passen Lichtkarte und Flächen nicht zusammen, und an den Wänden erscheinen Dreiecke.
+
 ## Tests
 
 ```
 python3 -m http.server 8123 --bind 127.0.0.1
-SHOTS=ordner node tools/test/lauf.cjs '{"name":"a","shots":1,"fall":3,"tempo":4,"vp":{"width":390,"height":844},"touch":1}'
-node tools/test/menue.cjs    # ebenso raum, falsch, touch, bilder, lauf_webkit
+SHOTS=ordner node tools/test/blind.cjs '{"id":"niere"}'          # tippt nur auf blinkende Knöpfe
+SHOTS=ordner node tools/test/lauf.cjs '{"id":"leber","grad":2,"shots":1}'   # Testspieler, auch mit Fehlern
+node tools/test/menue.cjs       # ebenso falsch, raum, touch
+node tools/test/koerper_wert.mjs  # ebenso mpr_mess, mpr_wert
 ```
 
-MPR: `node tools/test/mpr_mess.mjs`, `mpr_wert.mjs`, `mpr_bot.cjs '{"u":"nnh","stufe":2}'`. Röntgen: `roe_mess.mjs`, `roe_fehler.mjs`, `roe_namen.cjs dp L`, `roe_bot.cjs`. Vor jedem Commit `tools/test/syntax.sh`.
-
-Fall: 0 Indikation fehlt, 1 Fragestellung fehlt, 2 falsches Geburtsdatum, 3 vollständig. `?test=1&tempo=4&fall=3` in der Adresse beschleunigt das Spiel.
+Fälle: lunge, kopf, lws, pneumonie, niere, leber, gefaesse, pankreas. `"wk":1` startet WebKit. Vor jedem Commit `tools/test/syntax.sh`.

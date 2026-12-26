@@ -1,7 +1,7 @@
 // CT-Rekonstruktion: Sollwerte, Aufträge und Bewertung. Keine Darstellung, läuft auch in Node.
 import * as K from './mpr_kern.js'; const {dot,plus,mal}=K;
 export const EB={ax:'axial',kor:'koronar',sag:'sagittal'};
-export const VOREIN=[['hirn','Hirn',80,37],['weich','Weichteil',350,50],['med','Mediastinum',400,45],['lunge','Lunge',1500,-500],['gef','Gefäße',1500,100],['knochen','Knochen',3000,800],['bein','Becken-Knochen',2000,300],['fein','Felsenbein',4000,700]];
+export const VOREIN=[['hirn','Hirn',80,37],['weich','Weichteil',350,45],['lunge','Lunge',1500,-500],['bauch','Bauch',400,50],['angio','Gefäße',800,180],['knochen','Knochen',3000,800],['bein','Becken-Knochen',2000,300],['fein','Felsenbein',4000,700]];
 export const DICKEN=[.6,1,1.5,2,3,4,5,8,10], INKR=[.5,.6,.8,1,1.5,2,2.5,3,4,5,8,10];
 export const zahl=(v,n=1)=>(+v).toFixed(n).replace('.',',').replace(/,0+$/,'');
 export const anzahl=s=>s.lo==null||!s.ink?0:Math.floor((s.hi-s.lo)/s.ink+1e-6)+1;

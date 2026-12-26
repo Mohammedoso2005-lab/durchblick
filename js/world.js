@@ -24,7 +24,7 @@ export async function loadWorld(scene,renderer,onP){
     o.receiveShadow=true; o.castShadow=!stat&&!/glas|sign|schirm/.test(nm); o.userData.zone=zone; });
   for(const n of ['tuer_ct','tuer_schalt','tuer_innen','tuer_roe','tuer_rs','tuer_ri']){ const o=g.scene.getObjectByName(n); W.doors[n]={o,x:o.position.x,ry:o.rotation.y,open:0,to:0}; }
   { const h=g.scene.getObjectByName('roe_hocker'); W.hocker=(x,z)=>{ if(h) h.position.set(x,0,z); }; } W.hub=g.scene.getObjectByName('tisch_hub'); W.plate=g.scene.getObjectByName('tisch_platte'); W.hz=W.plate.position.z; W.table={y:.93,out:.3,ty:.93,tout:.3,vy:.16,vz:.25};
-  W.col=W.info.colliders.slice(); buildGrid(); return g; }
+  W.col=W.info.colliders.slice(); W.col.push([1.22,-3.12,1.68,-2.68]); /* Injektor */ buildGrid(); return g; }
 function patch(p,zone,stat){ const [a,b]=ZB[zone]; const u={uA:{value:new T.Vector3(...a)},uB:{value:new T.Vector3(...b)},uE:{value:W.envPos(zone)}}; p.userData.u=u;
   p.onBeforeCompile=s=>{ Object.assign(s.uniforms,u,feldU,{uLaser:laser.uLaser}); s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;').replace('#include <fog_vertex>','#include <fog_vertex>\nvWP=(modelMatrix*vec4(transformed,1.)).xyz;');
     const box=T.ShaderChunk.envmap_physical_pars_fragment.replace('vec4 envMapColor = textureLod( envMap, envMapRotation * reflectVec, roughnessToMip( roughness ) );','vec3 r1=(uB-vWP)/reflectVec,r2=(uA-vWP)/reflectVec; vec3 rm=max(r1,r2); float bd=max(.05,min(min(rm.x,rm.y),rm.z)); reflectVec=vWP+reflectVec*bd-uE; vec4 envMapColor = textureLod( envMap, normalize(reflectVec), roughnessToMip( roughness ) );');
@@ -56,5 +56,5 @@ function suche(ax,az,bx,bz){ const I=(x,z)=>[Math.max(0,Math.min(GW-1,Math.round
   if(P[E]<0&&E!==S) return null; const c=[]; for(let n=E;n>=0;n=P[n]) c.push([GX0+(n%GW)*GS,GZ0+(n/GW|0)*GS]); c.reverse(); const out=[c[0]]; let k=0; while(k<c.length-1){ let m=c.length-1; while(m>k+1&&!los(c[k],c[m])) m--; out.push(c[m]); k=m; } return out.slice(1); }
 function los(a,b){ const n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/.05); for(let i=0;i<=n;i++){ const x=a[0]+(b[0]-a[0])*i/n,z=a[1]+(b[1]-a[1])*i/n; const g=grid[Math.round((z-GZ0)/GS)*GW+Math.round((x-GX0)/GS)]; if(g>1) return false; } return true; }
 // freie Sichtlinie für die Kamera (nur Wände und hohe Geräte)
-const SOLID=()=>W.col.filter(c=>c[2]-c[0]>3||c[3]-c[1]>3||(c[2]-c[0]<.2||c[3]-c[1]<.2)||(c[0]>1&&c[0]<1.4&&c[3]<-4.3));
+const SOLID=()=>W.col.filter(c=>c[2]-c[0]>2.75||c[3]-c[1]>2.75||(c[2]-c[0]<.2||c[3]-c[1]<.2)||(c[0]>1&&c[0]<1.4&&c[3]<-4.3));
 let solid; export function camDist(x,y,z,dx,dy,dz,mx){ solid=solid||SOLID(); let t=mx; const S=solid.concat(Object.keys(doorRects).filter(n=>W.doors[n].open<.5).map(n=>doorRects[n])); const p=.14; for(const [a,b,c,d] of S){ let t0=0,t1=t; for(const [o,v,lo,hi] of [[x,dx,a-p,c+p],[z,dz,b-p,d+p]]){ if(Math.abs(v)<1e-6){ if(o<lo||o>hi){ t0=1e9; } continue; } let q=(lo-o)/v,w=(hi-o)/v; if(q>w)[q,w]=[w,q]; t0=Math.max(t0,q); t1=Math.min(t1,w); } if(t0<=t1&&t0<t) t=t0; } if(dy>0) t=Math.min(t,(2.66-y)/dy); if(dy<0) t=Math.min(t,(y-.15)/-dy); return Math.max(.25,t); }

@@ -1,5 +1,5 @@
 // Auftrag Schädel: Musterachsen und Pflichtpunkte aus dem echten Datensatz (Voxel 344×396×176, 0,5×0,5×1 mm)
-import * as CT from './ct.js'; import {MARKEN} from './fall_ct_kopf.js'; import {lageM,plus} from './mpr_kern.js';
+import * as CT from './ct.js'; import {MARKEN} from './marken_kopf.js'; import {lageM,plus} from './mpr_kern.js';
 export const P=(x,y,z)=>[(x-171.5)*.5,(y-197.5)*.5,z-87.5];
 const G=Math.PI/180,OM=18; // Neigung der Orbitomeatallinie: äußerer Gehörgang (y 178, z 36) zum seitlichen Augenwinkel (y 45, z 59)
 const c=Math.cos(OM*G),s=Math.sin(OM*G); export const A_KOPF=[[1,0,0],[0,c,-s],[0,s,c]];
@@ -20,7 +20,7 @@ const FR=[P(62,182,38),P(140,170,42),P(95,158,38),P(100,206,42),P(100,180,31),P(
 const Fb=(id,pl,seite)=>({id,pl,kern:'knochen',titel:`Felsenbein ${seite} ${pl==='ax'?'axial':'koronar'}`,W:[3500,4000],L:[600,800],dick:[.6,1.2],ink:[.3,1],inkMax:.8,tol:{ax:3,kor:3,sag:6},A:neig(0),muss:seite==='rechts'?FR:FL,ueber:18,fov:[45,100],name:{region:'Felsenbein',ebene:pl==='ax'?'axial':'koronar',art:'Knochen',seite},warumA:fW,gut:{dick:.6,ink:.5,W:4000,L:700}});
 export const FELSEN=[Fb('fra','ax','rechts'),Fb('frk','kor','rechts'),Fb('fla','ax','links'),Fb('flk','kor','links')];
 export function volumen(q){ const M=lageM(q),dy=q.dy||0,t=[-M[1]*dy,3.75-M[4]*dy,.5-M[7]*dy]; const F=q.metal?CT.metallfeld():null; const metall=F&&((x,y,z)=>{ const w=1-Math.abs(z+CT.CZ-CT.MZ_METALL)/4.5; if(w<=0) return 0; const X=x*2+CT.CX+.5|0,Y=y*2+CT.CY+.5|0; return X<0||Y<0||X>343||Y>395?0:F[Y*344+X]*w; });
-  const kb=({80:1.38,100:1.15,120:1,140:.92})[q.kV]||1,ks=({80:1.18,100:1.07,120:1,140:.95})[q.kV]||1,sg=CT.noiseSigma(q); return k=>{ const v=CT.vol(k); return v&&{v,n:[344,396,176],sp:[.5,.5,1],lage:{M,t},fx:{kb,ks,sig:sg*(k==='knochen'?55:7.5),hart:k==='knochen',bew:q.motion||0,metall,lo:q.sLo-CT.CZ,hi:q.sHi-CT.CZ}}; }; }
+  const kb=({80:1.38,100:1.15,120:1,140:.92})[q.kV]||1,ks=({80:1.18,100:1.07,120:1,140:.95})[q.kV]||1,sg=CT.noiseSigma(q); return k=>{ const v=CT.vol(k); return v&&{v,n:[344,396,176],sp:[.5,.5,1],lage:{M,t},fx:{kb,ks,sig:sg*(k==='knochen'?55:7.5),hart:k==='knochen',bew:q.motion||0,metall,lo:q.sLo,hi:q.sHi}}; }; }
 export const auftrag=(q,pat)=>({id:'kopf',titel:'Schädel nativ',frage:'Intrakranielle Blutung? Fraktur?',pat,vol:volumen(q),laden:k=>CT.load(k),fort:k=>CT.progress()[k],kerne:[['weichteil','Weich'],['knochen','Hart']],serien:SERIEN,groesse:200,regionen:['Schädel','Nasennebenhöhlen','Halswirbelsäule'],arten:['Hirn','Weichteil','Knochen'],nameVon:{hirn:1},
   marken:MARKEN.map(([x,y,z,de,la,g])=>({p:P(x,y,z),de,la,g})),
   hilfe:{ax:'Dreh die blaue Linie, bis sie auf der Hirnsichel liegt.',kor:'Dreh die blaue Linie senkrecht durch die Hirnsichel. Beide Felsenbeine sollen gleich hoch liegen.',sag:'Dreh die rote Linie vom Gehörgang zum Augenwinkel. Vorn liegt sie höher als hinten.'},

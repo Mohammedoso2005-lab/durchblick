@@ -24,12 +24,12 @@ def grey_hair_f009(im):
     m*=1-np.asarray(f.filter(ImageFilter.GaussianBlur(w/90))).astype(float)/255
     g=np.clip(lum(a)[...,None]*1.0+68,0,225)*np.array([1,.985,.965]); m=m[...,None]
     return Image.fromarray((a*(1-m)+g*m).astype(np.uint8))
-L=[('Professions/Medical_Female_01','f152'),('Professions/Medical_Female_02','f153'),('Professions/Medical_Male_01','m152'),('Professions/Medical_Male_04','m162'),('Adults/Female_Adult_09','f009'),('Adults/Male_Adult_13','m010'),('Adults/Female_Adult_01','f001')]
+L=[('Adults/Male_Adult_02','m003'),('Adults/Male_Adult_03','m004'),('Adults/Male_Adult_14','m012'),('Adults/Female_Adult_14','f017'),('Adults/Female_Adult_15','f018'),('Adults/Female_Adult_17','f006'),('Professions/Medical_Female_01','f152'),('Professions/Medical_Female_02','f153'),('Professions/Medical_Male_01','m152'),('Professions/Medical_Male_04','m162'),('Adults/Female_Adult_09','f009'),('Adults/Male_Adult_13','m010'),('Adults/Female_Adult_01','f001')]
 for d,_ in L:
     T=f'{A}/Avatars/{d}/Textures'
     for f in sorted(os.listdir(T)):
         if len(sys.argv)>3 and _ not in sys.argv[3:]: continue
-        if 'wrinkle' in f or 'pecular' in f or 'protection' in f: continue
+        if ' - wr' in f or 'wrinkle' in f or 'pecular' in f or 'protection' in f: continue
         im=Image.open(f'{T}/{f}'); n=f[:-4]; s=1024
         if 'opacity' in n or 'steto' in n or 'protec' in n: s=512
         if 'normal' in n and 'body' in n: s=1024

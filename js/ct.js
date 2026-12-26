@@ -4,7 +4,7 @@ const [NZ,NY,NX]=META.shape, vols={}, pend={}, prog={weichteil:0,knochen:0};
 export const CX=171.5, CY=205, CZ=88; // Drehpunkt in Voxeln
 export function progress(){ return prog; }
 export function load(k){ if(pend[k]) return pend[k]; return pend[k]=new Promise((ok,no)=>{ const w=new Worker('js/ctworker.js'); w.onmessage=e=>{ const d=e.data; if(d.p!=null) prog[k]=d.p; else if(d.v){ vols[k]=d.v; prog[k]=1; ok(d.v); w.terminate(); } else { delete pend[k]; no(Error(d.err)); w.terminate(); } }; w.onerror=e=>{ delete pend[k]; no(Error('CT-Daten: '+e.message)); }; w.postMessage({url:new URL(`assets/ct/kopf_${k}.hu`,document.baseURI).href,shape:META.shape}); }); }
-export const vol=k=>vols[k];
+export const vol=k=>vols[k]; export const frei=()=>{ for(const k of ['weichteil','knochen']){ delete vols[k]; delete pend[k]; prog[k]=0; } };
 // Gaußsches Rauschfeld (kachelbar 64^3), weich bzw. hart gefiltert
 let N1,N2; function noiseInit(){ if(N1) return; let s=12345; const r=()=>{ s=(s*1664525+1013904223)>>>0; return s/4294967296; }; const g=new Float32Array(262144); for(let i=0;i<g.length;i++) g[i]=Math.sqrt(-2*Math.log(r()+1e-9))*Math.cos(6.2832*r()); N2=g; N1=new Float32Array(g.length); for(let z=0;z<64;z++) for(let y=0;y<64;y++) for(let x=0;x<64;x++){ let a=0; for(let j=-1;j<2;j++) for(let i=-1;i<2;i++) a+=g[z*4096+((y+j)&63)*64+((x+i)&63)]*(i&&j?.5:i||j?.75:1); N1[z*4096+y*64+x]=a/2.06; } }
 const rad=a=>a*Math.PI/180;
