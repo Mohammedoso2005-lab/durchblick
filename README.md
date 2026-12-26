@@ -1,4 +1,4 @@
-# DURCHBLICK
+# OSO
 
 3D-Simulator für das CT. Du arbeitest als MTR: Anforderung prüfen, Person abholen, lagern, Topogramm und Aufnahme fahren, alle Bilder selbst rekonstruieren, die Auffälligkeit finden und melden.
 Die CT-Bilder sind echte, anonyme Patientendaten. Es ist keine Anatomie gezeichnet. Namen und Geschichten der Personen sind erfunden.
