@@ -135,10 +135,10 @@ def led(cx,cz,zone,w=1.18,d=.58):
     box((cx,H-.012,cz),(w+.05,.03,d+.05),WHITE,.004,1,zone=zone,name='rahmen'); mesh('led',[(cx-w/2,H-.03,cz-d/2),(cx+w/2,H-.03,cz-d/2),(cx+w/2,H-.03,cz+d/2),(cx-w/2,H-.03,cz+d/2)],[(0,1,2,3)],LED,zone=zone,smooth=False)
 # ---------------------------------------------------------------- Räume
 slab(-9,-.0,9.6,3.0,FLOOR,'flur',CEIL); slab(-7.5,3.0,-3.5,5.6,FLOOR,'flur',CEIL)
-slab(-1,-7,6,0,FLOORCT,'ct',CEIL); slab(6,-7,9.6,0,FLOOR,'schalt',CEIL)
+slab(-1,-7,6,0,FLOORCT,'ct',CEIL); slab(-7,-6.6,-1,0,FLOORCT,'roe',CEIL); slab(-9,-6.6,-7,0,FLOOR,'rs',CEIL); slab(6,-7,9.6,0,FLOOR,'schalt',CEIL)
 F='flur'
-wall('z',0,-9,-1,(),zones=('flur',F)); wall('z',0,-1,6,[(.45,1.95,0,2.12)],zones=('ct',F)); wall('z',0,6,9.6,[(7.4,8.4,0,2.1)],zones=('schalt',F))
-wall('x',-1,-7,0,(),zones=('ct','ct')); wall('x',6,-7,0,[(-6.0,-2.9,.98,2.1),(-1.75,-.75,0,2.1)],zones=('ct','schalt')); wall('x',9.6,-7,0,(),zones=('schalt','schalt')); wall('x',9.6,0,3,(),zones=(F,F))
+wall('z',0,-9,-7,[(-8.55,-7.6,0,2.1)],zones=('rs',F)); wall('z',0,-7,-1,[(-5.75,-4.25,0,2.12)],zones=('roe',F)); wall('x',-9,-6.6,0,(),zones=('rs','rs')); wall('z',-6.6,-9,-7,(),zones=('rs','rs')); wall('z',-6.6,-7,-1,(),zones=('roe','roe')); wall('x',-7,-6.6,0,[(-5.0,-2.4,.98,2.1),(-1.75,-.75,0,2.1)],zones=('rs','roe')); wall('z',0,-1,6,[(.45,1.95,0,2.12)],zones=('ct',F)); wall('z',0,6,9.6,[(7.4,8.4,0,2.1)],zones=('schalt',F))
+wall('x',-1,-7,0,(),zones=('roe','ct')); wall('x',6,-7,0,[(-6.0,-2.9,.98,2.1),(-1.75,-.75,0,2.1)],zones=('ct','schalt')); wall('x',9.6,-7,0,(),zones=('schalt','schalt')); wall('x',9.6,0,3,(),zones=(F,F))
 wall('z',-7,-1,6,(),zones=('ct','ct')); wall('z',-7,6,9.6,(),zones=('schalt','schalt'))
 wall('z',3,-9,9.6,[(-7.5,-3.5,0,2.5)],zones=(F,F)); wall('z',5.6,-7.5,-3.5,(),zones=(F,F)); wall('x',-7.5,3,5.6,(),zones=(F,F)); wall('x',-3.5,3,5.6,(),zones=(F,F))
 wall('x',-9,0,3,[(.55,2.45,.85,2.35)],zones=(F,F))
@@ -147,6 +147,9 @@ led(-5.5,4.3,'flur')
 for x in (.6,2.5,4.5):
     for z in (-1.4,-3.3,-5.6): led(x,z,'ct')
 for z in (-1.6,-4.6): led(7.8,z,'schalt')
+for x in (-5.9,-2.1):
+    for z in (-1.3,-3.4,-5.4): led(x,z,'roe')
+for z in (-1.5,-4.6): led(-8.0,z,'rs')
 # Fenster am Flurende
 frame('x',-9,.55,2.45,.85,2.35,WHITE,.07,.2,sill=True); box((-9,1.6,1.5),(.06,1.45,.05),WHITE,.005); box((-8.86,.83,1.5),(.26,.03,2.0),CERAM,.008)
 mesh('himmel',[(-9.35,.3,-.4),(-9.35,.3,3.4),(-9.35,3.1,3.4),(-9.35,3.1,-.4)],[(0,1,2,3)],SKY,zone='flur',smooth=False)
@@ -180,6 +183,13 @@ for q in (.085,): tube([(1.72,.8,q),(1.72,.83,q-.02),(1.72,1.33,q-.02),(1.72,1.3
 for o in OBJS[-2:]: o['pivot']=tuple(G((1.2,0,.12)))
 box((2.05,2.2,.135),(3.3,.13,.11),METAL,.01,name='laufschiene')
 frame('z',0,7.4,8.4,0,2.1,METAL,.05,.2,zone='flur'); door('tuer_schalt','z',0,7.44,8.36,2.06,'a',win=True)
+frame('x',-7,-5.0,-2.4,.98,2.1,DARKM,.06,.22,zone='roe',sill=True); box((-7,1.54,-3.7),(.03,1.05,2.5),GLASS,0,dyn='bleiglas2')
+frame('z',0,-5.75,-4.25,0,2.12,METAL,.05,.2,zone='flur'); door('tuer_roe','z',.12,-5.80,-4.20,2.14,None,m=MATS['tuer_blau'],handle=False); n9=len(OBJS)
+tube([(-4.34,.75,.155),(-4.34,.78,.2),(-4.34,1.35,.2),(-4.34,1.38,.155)],.013,CHROME,dyn='tuer_roe'); tube([(-4.48,.8,.085),(-4.48,.83,.065),(-4.48,1.33,.065),(-4.48,1.36,.085)],.01,CHROME,dyn='tuer_roe')
+for o in OBJS[n9:]: o['pivot']=tuple(G((-5.0,0,.12)))
+box((-5.85,2.2,.135),(3.3,.13,.11),METAL,.01,name='laufschiene',zone='flur')
+frame('z',0,-8.55,-7.6,0,2.1,METAL,.05,.2,zone='flur'); door('tuer_rs','z',0,-8.51,-7.64,2.06,'a',win=True)
+frame('x',-7,-1.75,-.75,0,2.1,METAL,.05,.2,zone='roe'); door('tuer_ri','x',-7,-1.71,-.79,2.06,'a')
 frame('x',6,-1.75,-.75,0,2.1,METAL,.05,.2,zone='ct'); door('tuer_innen','x',6,-1.71,-.79,2.06,'a')
 # feste Türen
 def fixdoor(axis,fix,a,b,side,label):
@@ -195,6 +205,8 @@ for q in (.35,1.45): tube([(-2.73,2.57,q),(-2.73,2.8,q)],.008,METAL,smoothpath=F
 sign('warten',(-5.5,2.1,5.505),1.1,.28,'z-',zone='flur'); sign('bild1',(-3.595,1.6,4.3),1.1,.75,'x-',zone='flur'); sign('bild2',(5.2,1.6,2.905),1.2,.8,'z-',zone='flur'); sign('aushang',(-3.0,1.55,.095),.9,.62,'z+',zone='flur')
 for c,s in (((-3.572,1.6,4.3),(.03,.79,1.14)),((5.2,1.6,2.93),(1.24,.84,.03)),((-3.0,1.55,.082),(.96,.68,.02))): box(c,s,METAL,.004,zone='flur')
 # Warnleuchte
+sign('roe1',(-5.0,2.42,.18),.62,.2,'z+',zone='flur'); sign('rschalt',(-8.07,2.3,.095),.5,.16,'z+',zone='flur'); sign('strahlen2',(-3.86,1.6,.095),.24,.32,'z+',zone='flur'); sign('schwanger2',(-3.86,1.2,.095),.24,.32,'z+',zone='flur')
+box((-5.0,2.62,.13),(.5,.16,.09),WHITE,.02,zone='flur'); sign('leuchte3',(-5.0,2.62,.18),.46,.12,'z+',zone='flur')
 box((1.2,2.62,.13),(.5,.16,.09),WHITE,.02,zone='flur'); sign('leuchte',(1.2,2.62,.18),.46,.12,'z+',zone='flur')
 box((7.9,2.56,.13),(.4,.14,.09),WHITE,.02,zone='flur'); sign('leuchte2',(7.9,2.56,.18),.36,.1,'z+',zone='flur')
 # ---------------------------------------------------------------- Flur-Einrichtung
@@ -203,7 +215,7 @@ def rail(z,a,b,s):
     n=int((b-a)/1.1)+1
     for i in range(n+1):
         x=a+.12+(b-a-.24)*i/n; tube([(x,.88,z),(x,.87,z+s*.05),(x,.905,z+s*.075)],.008,METAL,8,zone='flur')
-for a,b in ((-8.9,-3.6),(2.9,7.1),(8.6,9.4)): rail(.09,a,b,1)
+for a,b in ((2.9,7.1),(8.6,9.4)): rail(.09,a,b,1)
 for a,b in ((-3.4,-1.75),(-.5,3.05),(4.3,9.4)): rail(2.91,a,b,-1)
 def seat(x,z,rot):
     R=Matrix.Rotation(rot,3,'Y'); T=lambda p:tuple(Vector((x,0,z))+R@Vector(p)); n=24
@@ -410,7 +422,8 @@ dispenser(5.92,1.15,-2.35,(-1,0)); sign('desi',(5.905,1.4,-2.35),.16,.08,'x-',zo
 # Flächendesinfektionstücher auf Ablage
 lathe((-.55,.92,-6.25),[(.06,0),(.065,.005),(.065,.16),(.068,.165),(.068,.19),(.02,.2)],WHITE); sign('tuecher',(-.482,1.0,-6.25),.09,.09,'x+',zone='ct')
 # Bleischürzen
-def aprons(z):
+def aprons(z,X=0,zone=None):
+    global ZONE; o_,ZONE=ZONE,zone or ZONE; n_=len(OBJS)
     tube([(-.88,1.72,z-.55),(-.80,1.74,z-.5),(-.80,1.74,z+.5),(-.88,1.72,z+.55)],.014,CHROME,10,smoothpath=False)
     for k,zc in enumerate((z-.33,z,z+.33)):
         V=[];Fc=[];A,B=22,17
@@ -424,6 +437,8 @@ def aprons(z):
             a=i*B; Fc+=[(a,a+B,q+a+B,q+a)]; a+=B-1; Fc+=[(a+B,a,q+a,q+a+B)]
         for j in range(B-1): Fc+=[(j+1,j,q+j,q+j+1)]; a=(A-1)*B+j; Fc+=[(a,a+1,q+a+1,q+a)]
         mesh('schuerze',V,Fc,(APRON,ACCENT,APRON)[k])
+    for o in OBJS[n_:]: o.data.transform(Matrix.Translation(G((X,0,0))))
+    ZONE=o_
 aprons(-1.6)
 cart(5.45,-6.55,'ct',red=True)
 # Medizingase, Wanduhr, Abfall
@@ -442,9 +457,9 @@ def iv(x,z):
     COL.append([x-.2,z-.2,x+.2,z+.2])
 iv(5.55,-5.75)
 # Hocker
-def stool(x,z,zone):
-    for i in range(5): a=i*2*pi/5; tube([(x,.13,z),(x+.12*cos(a),.12,z+.12*sin(a)),(x+.26*cos(a),.07,z+.26*sin(a))],.014,CHROME,8,zone=zone); lathe((x+.26*cos(a),.03,z+.26*sin(a)-.012),[(.01,0),(.028,.002),(.028,.022),(.01,.024)],DARK,14,'z',zone=zone)
-    lathe((x,.12,z),[(.03,0),(.025,.3),(.04,.31)],CHROME,16,zone=zone); lathe((x,.43,z),[(.12,0),(.18,.01),(.19,.03),(.185,.06),(.15,.075),(.02,.08)],FABRIC,32,zone=zone); COL.append([x-.22,z-.22,x+.22,z+.22])
+def stool(x,z,zone,**q):
+    for i in range(5): a=i*2*pi/5; tube([(x,.13,z),(x+.12*cos(a),.12,z+.12*sin(a)),(x+.26*cos(a),.07,z+.26*sin(a))],.014,CHROME,8,zone=zone,**q); lathe((x+.26*cos(a),.03,z+.26*sin(a)-.012),[(.01,0),(.028,.002),(.028,.022),(.01,.024)],DARK,14,'z',zone=zone,**q)
+    lathe((x,.12,z),[(.03,0),(.025,.3),(.04,.31)],CHROME,16,zone=zone,**q); lathe((x,.43,z),[(.12,0),(.18,.01),(.19,.03),(.185,.06),(.15,.075),(.02,.08)],FABRIC,32,zone=zone,**q); COL.append([x-.22,z-.22,x+.22,z+.22])
 stool(4.9,-1.0,'ct')
 sign('hinweis_ct',(4.2,1.6,-.095),.6,.42,'z-',zone='ct'); box((4.2,1.6,-.083),(.64,.46,.01),METAL,.003)
 # ---------------------------------------------------------------- Schaltraum
@@ -503,6 +518,98 @@ lathe((9.3,.92,-4.4),[(.035,0),(.04,.003),(.041,.09),(.037,.09),(.036,.01),(.002
 sign('tafel',(9.505,1.55,-2.3),1.3,.85,'x-',zone='schalt'); box((9.512,1.55,-2.3),(.02,.9,1.36),METAL,.004)
 bin_(9.3,-.5,WHITE,'schalt'); dispenser(8.75,1.2,-.09,(0,-1)); plant(9.2,-3.3,'schalt')
 stool(8.2,-6.3,'schalt')
+# ---------------------------------------------------------------- Röntgenraum: Bucky-Tisch, Deckenstativ, Rasterwandstativ
+ZONE='roe'
+RX,RZ=-4.0,-3.55; RY=.76   # Tischmitte, Oberkante Tischplatte
+def rtisch():
+    loft([rrect(RX,RZ,w,d,y,.08,56) for w,d,y in ((1.25,.56,0),(1.25,.56,.03),(1.18,.5,.05),(1.12,.46,.10))],GREY,name='rt_fuss'); COL.append([RX-1.1,RZ-.40,RX+1.1,RZ+.40])
+    loft([rrect(RX,RZ,(1.02 if i%2 else 1.06),(.40 if i%2 else .43),.10+.022*i,.07,48) for i in range(18)],FOAM,name='rt_balg')
+    loft([rrect(RX,RZ,w,d,y,.07,56) for w,d,y in ((1.2,.50,.47),(1.45,.60,.49),(1.5,.62,.52),(1.5,.62,.64),(1.46,.60,.66))],WHITE,name='rt_traeger')
+    box((RX+.15,.575,RZ+.318),(.62,.10,.02),GREY,.006); tube([(RX-.02,.575,RZ+.33),(RX,.575,RZ+.365),(RX+.3,.575,RZ+.365),(RX+.32,.575,RZ+.33)],.009,CHROME,8)   # Rasterlade
+    for z in (-.27,.27): box((RX,.675,RZ+z),(1.9,.03,.05),METAL,.006)
+    loft([rrect(RX,RZ,w,d,y,.05,56) for w,d,y in ((2.16,.76,.69),(2.2,.80,.696),(2.2,.80,RY-.012),(2.19,.79,RY-.003),(2.17,.77,RY))],mat('tischplatte',(206,212,214),.34),name='rt_platte')
+    for z in (-1,1): box((RX,.715,RZ+z*.406),(2.1,.032,.014),METAL,.004); box((RX,.715,RZ+z*.414),(2.08,.010,.006),DARK,.002,1)
+    for i,x in enumerate((-.55,-.47,-.39,-.31)): lathe((RX+x,.05,RZ+.29),[(.026,0),(.03,.006),(.028,.014),(.004,.016)],(ACCENT,DARK,GREY,DARK)[i],18)
+rtisch()
+def stativ():
+    for z in (-1.35,1.05): box((RX,2.765,RZ+z),(5.2,.05,.07),METAL,.006,name='schiene')
+    # Wagen (Ursprung = Säulenmitte), Schienenbrücke
+    n=len(OBJS); D='roe_bruecke'
+    for x in (-.17,.17): box((RX+x,2.71,RZ-.15),(.06,.06,2.75),WHITE,.008,dyn=D)
+    for z in (-1.35,1.05): box((RX,2.72,RZ+z),(.46,.06,.12),GREY,.01,dyn=D)
+    for o in OBJS[n:]: o['pivot']=tuple(G((RX,0,RZ)))
+    n=len(OBJS); D='roe_wagen'
+    box((RX,2.65,RZ),(.46,.09,.42),WHITE,.03,4,dyn=D); loft([rrect(RX,RZ,w,w,y,.03,40) for w,y in ((.235,2.10),(.24,2.11),(.24,2.61))],WHITE,dyn=D)
+    for o in OBJS[n:]: o['pivot']=tuple(G((RX,0,RZ)))
+    for k,w in ((1,.205),(2,.172)):   # Teleskopstufen, Ursprung unten
+        n=len(OBJS); loft([rrect(RX,RZ,q,q,y,.025,40) for q,y in ((w-.004,0),(w,.006),(w,.56))],(METAL,CHROME)[k-1],dyn=f'roe_tele{k}')
+        for o in OBJS[n:]: o['pivot']=tuple(G((RX,0,RZ)))
+    # Haltearm und Bedienkopf (dreht nicht mit): Ursprung = Drehachse auf Fokushöhe
+    n=len(OBJS); D='roe_arm'
+    loft([rrect(RX,RZ,w,w,y,.03,40) for w,y in ((.15,.02),(.158,.03),(.158,.36))],GREY,dyn=D)
+    loft([[(RX+px,py,RZ+q) for px,py,_ in ring('s',0,0,.075*k,.075*k,3,36)] for k,q in ((.9,-.10),(1,-.09),(1,.115),(.92,.125))],WHITE,dyn=D)
+    for o in OBJS[n:]: o['pivot']=tuple(G((RX,0,RZ)))
+    # Strahler: Ursprung = Brennfleck. Röhre liegt längs z, davor der Bedienkopf
+    n=len(OBJS); D='roe_kopf'; zz=RZ+.30
+    def zyl(r,prof,m,**k): lathe((RX,0,zz),prof,m,44,'z',dyn=D,**k)
+    zyl(0,[(.03,-.165),(.066,-.163),(.075,-.15),(.078,-.13),(.078,.13),(.075,.15),(.066,.163),(.03,.165)],WHITE,name='haube')
+    for q in (-.115,.115): zyl(0,[(.0785,q-.012),(.082,q-.01),(.082,q+.01),(.0785,q+.012)],GREY)
+    tube([(RX+.03,.05,zz-.15),(RX+.05,.13,zz-.19),(RX+.06,.24,zz-.25),(RX+.05,.35,zz-.30)],.021,DARK,12,dyn=D); tube([(RX-.03,.05,zz-.15),(RX-.05,.12,zz-.19),(RX-.05,.24,zz-.25),(RX-.04,.35,zz-.30)],.021,DARK,12,dyn=D)
+    loft([[(RX+a,y,zz+b) for a,_,b in rrect(0,0,w,d,0,.02,40)] for w,d,y in ((.12,.12,-.06),(.13,.13,-.085),(.205,.195,-.10),(.215,.205,-.108),(.215,.205,-.205),(.205,.195,-.212))],WHITE,name='blende',dyn=D)
+    box((RX,-.213,zz),(.155,.004,.145),mat('blendenfenster',(214,226,228),.06),.001,1,dyn=D)
+    for s in (-1,1): lathe((RX+s*.045,-.155,zz+.102),[(.017,0),(.017,.016),(.013,.021),(.002,.022)],DARK,20,'z',dyn=D)
+    loft([[(RX+a,b*.93+.03,zz+.17+q-b*.12) for a,b,_ in ring('s',0,0,.15*k,.095*k,5,48)] for k,q in ((.9,0),(1,.008),(1,.035),(.95,.045))],WHITE,name='bedienkopf',dyn=D)
+    for s in (-1,1): tube([(RX+s*.14,-.03,zz+.20),(RX+s*.185,-.02,zz+.225),(RX+s*.19,.03,zz+.22),(RX+s*.185,.08,zz+.205),(RX+s*.14,.09,zz+.185)],.011,DARK,10,dyn=D)
+    for o in OBJS[n:]: o['pivot']=tuple(G((RX,0,zz)))
+    sign('roekopf',(RX,.03,zz+.2165),.24,.14,'z+',dyn='roe_anzeige',zone='roe'); OBJS[-1].data.transform(Matrix.Translation(G((0,.03,zz+.2165)))@Matrix.Rotation(radians(-7.4),4,'X')@Matrix.Translation(-G((0,.03,zz+.2165)))); OBJS[-1]['pivot']=tuple(G((RX,0,zz)))
+stativ()
+def rwst(z):   # Rasterwandstativ an der Ostwand, Aufnahmefläche nach Westen
+    x=-1.16; box((x+.03,1.15,z),(.05,2.1,.22),METAL,.006); box((x-.01,1.15,z-.07),(.03,2.1,.03),GREY,.004); box((x-.01,1.15,z+.07),(.03,2.1,.03),GREY,.004); loft([rrect(x-.05,z,w,d,y,.04,36) for w,d,y in ((.26,.46,0),(.26,.46,.03),(.22,.42,.045))],GREY)
+    box((x-.065,1.32,z),(.10,.24,.26),GREY,.015); loft([[(q,1.32+b,z+a) for a,b,_ in ring('s',0,0,.27*k,.27*k,14,56)] for k,q in ((.97,x-.115),(1,x-.125),(1,x-.185),(.985,x-.195),(.97,x-.197))],WHITE,name='rw_lade')
+    box((x-.199,1.32,z),(.004,.43,.43),mat('tischplatte',(206,212,214),.34),.001,1)
+    for a,b,w,h in ((0,0,.05,.10),(-.09,.09,.055,.10),(.09,.09,.055,.10)):   # Messkammern
+        for u,v,p,q in ((0,h/2,w,.002),(0,-h/2,w,.002),(w/2,0,.002,h),(-w/2,0,.002,h)): box((x-.2015,1.32+b+v,z+a+u),(.001,q,p),ACCENT,0)
+    box((x-.2015,1.32,z),(.001,.43,.0015),DARK,0); box((x-.2015,1.32,z),(.001,.0015,.43),DARK,0)
+    loft([[(q,1.63+b,z+a) for a,b,_ in ring('s',0,0,.13,.018,3,32)] for q in (x-.17,x-.11)],FOAM,name='kinn')
+    for s in (-1,1): tube([(x-.10,1.5,z+s*.27),(x-.12,1.5,z+s*.33),(x-.20,1.46,z+s*.35),(x-.22,1.2,z+s*.35),(x-.12,1.14,z+s*.33),(x-.10,1.14,z+s*.27)],.013,CHROME,10)
+    COL.append([x-.21,z-.3,x+.1,z+.3])
+rwst(-3.3)
+# Regal mit Lagerungshilfen an der Nordwand
+def regal(x0,x1):
+    z=-6.36; box(((x0+x1)/2,.04,z),(x1-x0,.08,.34),SKIRT,.003); 
+    for y in (.09,.55,1.0,1.45): box(((x0+x1)/2,y,z),(x1-x0,.022,.36),WHITE,.003)
+    for x in (x0,x1): box((x,.75,z),(.022,1.42,.36),WHITE,.003)
+    COL.append([x0,-6.52,x1,-6.18])
+    def keil(x,y,l,h,d,m): V=[(x-l/2,y,z-d/2),(x+l/2,y,z-d/2),(x+l/2,y+h,z-d/2),(x-l/2,y+.012,z-d/2)]; V+=[(a,b,c+d) for a,b,c in V]; mesh('keil',V,[(0,1,2,3),(7,6,5,4),(0,4,5,1),(1,5,6,2),(2,6,7,3),(3,7,4,0)],m,smooth=False)
+    B=mat('schaum_blau',(92,140,176),.9)
+    keil(x0+.25,1.012,.30,.14,.24,B); keil(x0+.62,1.012,.30,.17,.24,B); keil(x0+.98,1.012,.26,.13,.24,B); keil(x0+.3,.562,.42,.24,.28,B)
+    for i in range(3): loft([rrect(x1-.25-.0*i,z,w,d,1.012+.055*i+yy,.05,32) for w,d,yy in ((.22,.12,0),(.27,.16,.012),(.27,.16,.04),(.22,.12,.054))],mat('sandsack',(70,78,86),.8),name='sandsack')
+    loft([rrect(x1-.32,z,w,d,.562+yy,.08,36) for w,d,yy in ((.40,.24,0),(.46,.28,.03),(.46,.28,.09),(.38,.22,.13))],PAPER,name='kissen')
+    for i in range(4): box((x0+.9+.035*i,.67,z),(.022,.22,.27),(DARK,GREY,DARK,GREY)[i],.004)
+    box((x0+.3,1.55,z),(.36,.18,.28),BLUEP,.012); box((x0+.75,1.53,z),(.3,.14,.26),WHITE,.012); lathe((x1-.2,1.462,z),[(.06,0),(.065,.005),(.065,.16),(.068,.165),(.068,.19),(.02,.2)],WHITE)
+regal(-4.9,-2.6)
+aprons(-5.85,-6.0,'roe'); n=len(OBJS); stool(-4.0,-2.86,None,dyn='roe_hocker'); COL.pop()
+for o in OBJS[n:]: o['pivot']=tuple(G((-4.0,0,-2.86)))
+bin_(-6.72,-3.1,WHITE,'roe'); bin_(-1.32,-6.3,YEL,'roe'); dispenser(-6.92,1.2,-2.05,(1,0)); sign('desi',(-6.905,1.45,-2.05),.16,.08,'x+',zone='roe'); dispenser(-3.9,1.2,-.09,(0,-1)); iv(-1.45,-5.5)
+lathe((-2.0,2.2,-6.51),[(.15,0),(.155,.01),(.155,.03),(.145,.035)],DARK,40,'z'); sign('hinweis_roe',(-1.092,1.6,-1.4),.6,.42,'x-',zone='roe'); box((-1.086,1.6,-1.4),(.01,.46,.64),METAL,.003)
+ZONE='rs'
+loft([rrect(-7.47,-3.75,.74,2.7,y,.05,64) for y in (.72,.725,.752,.757)],WOOD); COL.append([-7.84,-5.1,-7.1,-2.4])
+for z in (-4.95,-2.55): box((-7.42,.36,z),(.6,.72,.04),GREY,.006)
+box((-7.16,.45,-3.75),(.02,.5,2.3),GREY,.004)
+monitor('d',-7.42,1.02,-3.35,.56,.35,pi+.18); monitor('e',-7.38,1.02,-3.96,.56,.35,pi)
+def pult2(x,z):   # Generatorpult mit Handauslöser
+    loft([[(px,y+(px-x)*.16,pz) for px,_,pz in rrect(x,z,.2,.34,0,.03,32)] for y in (.757,.765,.81,.815)],WHITE)
+    for i,m in enumerate((GREEN,YEL,BLUEP,GREY)): lathe((x+.03,.818,z-.12+.05*i),[(.017,0),(.017,.008),(.014,.012),(.002,.013)],m,20)
+    box((x-.05,.812,z+.06),(.05,.006,.12),BLACK,.002)
+    lathe((x-.02,.80,z+.24),[(.012,0),(.015,.01),(.017,.05),(.015,.10),(.012,.105),(.009,.106),(.009,.125),(.002,.127)],DARK,20); tube([(x-.02,.80,z+.24),(x+.05,.79,z+.27),(x+.12,.77,z+.22),(x+.1,.77,z+.1)],.005,DARK,8)
+pult2(-7.62,-4.62)
+def tastatur2(x,z):
+    loft([rrect(x,z,.15,.44,y,.02,32) for y in (.757,.76,.772,.775)],DARK)
+    for r in range(5):
+        for k in range(14): box((x-.052+.026*r,.778,z-.195+.03*k),(.021,.007,.025),GREY if (r+k)%9 else ACCENT,.002,1)
+    loft([rrect(x,z+.32,.105*s,.062*s,y,.03,24) for s,y in ((1,.758),(1.0,.775),(.8,.788),(.4,.793))],DARK)
+tastatur2(-7.66,-3.6); chair(-8.35,-5.3,pi/2); bin_(-8.75,-.45,WHITE,'rs'); dispenser(-8.92,1.2,-2.2,(1,0)); sign('desi',(-8.905,1.45,-2.2),.16,.08,'x+',zone='rs')
+sign('tafel2',(-8.905,1.55,-3.9),1.2,.8,'x+',zone='rs'); box((-8.912,1.55,-3.9),(.02,.85,1.26),METAL,.004)
 fixnormals()
 print('Objekte',len(OBJS),'Kollision',len(COL))
 # ---------------------------------------------------------------- Zusammenfassen
@@ -529,6 +636,9 @@ for k,l in groups.items():
 tri=sum(sum(len(p.vertices)-2 for p in o.data.polygons) for o in final.values()); print('Dreiecke',tri)
 json.dump({'colliders':COL,'height':H,'iso':[IX,IY,IZ],'tableZ':TZ0,'lmScale':2.0},open(OUT+'/welt.json','w'))
 hub=final['tisch_hub']; pl=final['tisch_platte']; hub.location.z=.72; pl.location.z=.72
+def rstell(auf):   # Strahler für Licht und Vorschau in Parkstellung heben
+    for k,y in (('roe_kopf',1.75),('roe_anzeige',1.75),('roe_arm',1.75),('roe_tele2',2.05),('roe_tele1',2.12)): final[k].location.z=y if auf else 0
+rstell(True)
 def pt(c,e,s,rot=None,col=(1,1,1)):
     L=bpy.data.lights.new('l','AREA'); L.energy=e; L.shape='RECTANGLE'; L.size,L.size_y=s; L.color=col; o=bpy.data.objects.new('l',L); o.location=G(c); 
     if rot: o.rotation_euler=rot
@@ -540,14 +650,15 @@ sc=bpy.context.scene; sc.render.engine='CYCLES'; sc.cycles.device='CPU'; sc.cycl
 w=bpy.data.worlds.new('w'); sc.world=w; w.use_nodes=True; w.node_tree.nodes['Background'].inputs[0].default_value=(0,0,0,1)
 if PREVIEW:
     sc.render.resolution_x,sc.render.resolution_y=800,500; sc.cycles.use_denoising=True; sc.view_settings.view_transform='AgX'; sc.view_settings.exposure=.2
-    cams={'ct':((5.3,1.75,-1.0),(1.9,.95,-5.2),20),'ct2':((2.4,1.6,-1.6),(2.4,1.1,-5),22),'flur':((-7.8,1.7,1.2),(2,1.1,1.6),20),'schalt':((8.9,1.8,-1.2),(6.3,1.0,-4.6),18),'warten':((-3.9,1.7,1.0),(-6.3,.6,4.8),20)}
+    cams={'roe':((-6.5,1.75,-.9),(-3.4,1.0,-3.9),18),'roe2':((-2.6,1.5,-1.6),(-4.4,1.2,-3.6),24),'rs':((-8.7,1.7,-1.6),(-7.2,1.05,-4.2),17),'ct':((5.3,1.75,-1.0),(1.9,.95,-5.2),20),'ct2':((2.4,1.6,-1.6),(2.4,1.1,-5),22),'flur':((-7.8,1.7,1.2),(2,1.1,1.6),20),'schalt':((8.9,1.8,-1.2),(6.3,1.0,-4.6),18),'warten':((-3.9,1.7,1.0),(-6.3,.6,4.8),20)}
     for n,(p,t,f) in cams.items():
+        if [a for a in sys.argv if a.startswith('nur=')] and 'nur='+n not in sys.argv: continue
         c=bpy.data.cameras.new(n); c.lens=f; o=bpy.data.objects.new(n,c); bpy.context.collection.objects.link(o); o.location=G(p); o.rotation_euler=(G(t)-G(p)).to_track_quat('-Z','Y').to_euler(); sc.camera=o; sc.render.filepath=f'{OUT}/vor_{n}.png'; bpy.ops.render.render(write_still=True)
     sys.exit()
 if 'nobake' not in sys.argv:
     LMP=OUT
     sc.render.bake.use_pass_direct=True; sc.render.bake.use_pass_indirect=True; sc.render.bake.use_pass_color=False; sc.render.bake.margin=4
-    for z in ('flur','ct','schalt'):
+    for z in ('flur','ct','schalt','roe','rs'):
         if [a for a in sys.argv if a.startswith('zone=')] and 'zone='+z not in sys.argv: continue
         o=final['statisch_'+z]; me=o.data; lm=me.uv_layers.new(name='LM'); me.uv_layers.active=lm
         bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active=o
@@ -562,9 +673,9 @@ if 'nobake' not in sys.argv:
         lm=me.uv_layers['LM']; uv=np.empty(len(me.loops)*2,np.float32); lm.data.foreach_get('uv',uv); np.save(f'{OUT}/uv_{z}.npy',uv)
 if 'export' in sys.argv:
     import numpy as np
-    for z in ('flur','ct','schalt'):
+    for z in ('flur','ct','schalt','roe','rs'):
         me=final['statisch_'+z].data; lm=me.uv_layers.get('LM') or me.uv_layers.new(name='LM'); lm.data.foreach_set('uv',np.load(f'{OUT}/uv_{z}.npy')); me.uv_layers.active=me.uv_layers['UVMap']; me.uv_layers['UVMap'].active_render=True
-    hub.location.z=0; pl.location.z=0
+    hub.location.z=0; pl.location.z=0; rstell(False)
     for o in list(bpy.data.objects):
         if o.type in('LIGHT','CAMERA'): bpy.data.objects.remove(o)
     bpy.ops.export_scene.gltf(filepath=OUT+'/welt.glb',export_format='GLB',export_image_format='NONE',export_animations=False,export_yup=True,export_texcoords=True,export_normals=True,export_extras=False)

@@ -1,6 +1,37 @@
 [
-{"titel":"CT Schädel (Fall 1)","text":"Anonymisierte Dünnschicht-CT einer 70-jährigen Frau, Weichteil- und Knochenkernel (Datei kopf_weichteil.hu, kopf_knochen.hu). Region: Schädel. Befund im Datensatz: kein Kopfbefund dokumentiert, Tumorerkrankung (Melanom) an anderer Stelle. Bearbeitet: gerade ausgerichtet, auf 0,5 × 0,5 × 1 mm gemittelt, Tisch außerhalb des Kopfes entfernt. Das Gesicht wurde vom Archiv entfernt.","quelle":"National Cancer Institute CPTAC: CPTAC-CM, The Cancer Imaging Archive, Patient C3L-06715, bezogen über NCI Imaging Data Commons","url":"https://doi.org/10.7937/k9/tcia.2018.odu24gze","lizenz":"CC BY 4.0"},
-{"titel":"Menschen und Bewegungen","text":"Figuren und Animationen aus der Microsoft-Rocketbox-Bibliothek. Kleidung und Haare teilweise umgefärbt.","quelle":"Microsoft Rocketbox Avatar Library","url":"https://github.com/microsoft/Microsoft-Rocketbox","lizenz":"MIT"},
-{"titel":"3D-Technik","text":"Darstellung mit three.js.","quelle":"three.js","url":"https://threejs.org","lizenz":"MIT"},
-{"titel":"Räume, Geräte, Geräusche","text":"Für dieses Spiel selbst modelliert und berechnet. Geräte sind keinem Hersteller nachgebildet.","quelle":"DURCHBLICK","url":"https://github.com/Mohammedoso2005-lab/durchblick","lizenz":"Eigene Arbeit"}
+{
+"titel": "CT Schädel (Fall 1)",
+"text": "Anonymisierte Dünnschicht-CT einer 70-jährigen Frau, Weichteil- und Knochenkernel (Datei kopf_weichteil.hu, kopf_knochen.hu). Region: Schädel. Befund im Datensatz: kein Kopfbefund dokumentiert, Tumorerkrankung (Melanom) an anderer Stelle. Bearbeitet: gerade ausgerichtet, auf 0,5 × 0,5 × 1 mm gemittelt, Tisch außerhalb des Kopfes entfernt. Das Gesicht wurde vom Archiv entfernt.",
+"quelle": "National Cancer Institute CPTAC: CPTAC-CM, The Cancer Imaging Archive, Patient C3L-06715, bezogen über NCI Imaging Data Commons",
+"url": "https://doi.org/10.7937/k9/tcia.2018.odu24gze",
+"lizenz": "CC BY 4.0"
+},
+{
+"titel": "Röntgen Hand",
+"text": "CT der rechten Hand einer 59-jährigen Körperspenderin (hand.vol, hand.haut, hand.netz). Region: Hand mit Handgelenk. Befund im Datensatz: keiner dokumentiert. Bearbeitet: in Knochengruppen zerlegt, Finger rechnerisch gestreckt, Gelenkspalte neu gesetzt, linke Hand gespiegelt. Jedes Röntgenbild wird aus diesen Daten berechnet. Die Patientin im Spiel ist erfunden.",
+"quelle": "National Library of Medicine, Visible Human Project, bezogen über NCI Imaging Data Commons",
+"url": "https://doi.org/10.5281/zenodo.24544425",
+"lizenz": "CC BY 4.0"
+},
+{
+"titel": "Menschen und Bewegungen",
+"text": "Figuren und Animationen aus der Microsoft-Rocketbox-Bibliothek. Kleidung und Haare teilweise umgefärbt.",
+"quelle": "Microsoft Rocketbox Avatar Library",
+"url": "https://github.com/microsoft/Microsoft-Rocketbox",
+"lizenz": "MIT"
+},
+{
+"titel": "3D-Technik",
+"text": "Darstellung mit three.js.",
+"quelle": "three.js",
+"url": "https://threejs.org",
+"lizenz": "MIT"
+},
+{
+"titel": "Räume, Geräte, Geräusche",
+"text": "Für dieses Spiel selbst modelliert und berechnet. Geräte sind keinem Hersteller nachgebildet.",
+"quelle": "DURCHBLICK",
+"url": "https://github.com/Mohammedoso2005-lab/durchblick",
+"lizenz": "Eigene Arbeit"
+}
 ]

@@ -13,7 +13,7 @@ exports.open=async(o={})=>{ const port=4500+(o.nr||0), disp=':'+(90+(o.nr||0)); 
  const K={Escape:'\uE00C'}; p.keyboard={down:k=>key([{type:'keyDown',value:K[k]||k}]),up:k=>key([{type:'keyUp',value:K[k]||k}]),press:async k=>{ await p.keyboard.down(k); await p.keyboard.up(k); }};
  p.evaluate=(f,a)=>typeof f==='string'?ex(`return (${f})`):ex(`return await (${f})(A[0])`,a??null); p.locator=loc; p.getByRole=(r,{name})=>loc('role='+name); p.click=(q,o)=>loc(q).click(o); p.textContent=q=>loc(q).textContent(); p.waitForTimeout=sl;
  p.screenshot=async({path})=>{ fs.writeFileSync(path,Buffer.from(await rq('GET',B+'/screenshot'),'base64')); };
- p.waitForFunction=async(f,a,{timeout=30000}={})=>{ const t=Date.now(); while(Date.now()-t<timeout){ if(await p.evaluate(f)) return; await sl(80); } throw Error('waitForFunction '+f); };
+ p.waitForFunction=async(f,a,{timeout=30000}={})=>{ const t=Date.now(); while(Date.now()-t<timeout){ if(await p.evaluate(f,a)) return; await sl(80); } throw Error('waitForFunction '+f); };
  p.waitForSelector=async(q,{timeout=30000,state}={})=>{ const t=Date.now(); while(Date.now()-t<timeout){ const v=await loc(q).isVisible(); if(state==='hidden'?!v:v) return; await sl(120); } throw Error('waitForSelector '+q); };
  const hook='window.__err=window.__err||[]; if(!window.__hk){ window.__hk=1; addEventListener("error",e=>__err.push("PAGE "+e.message)); addEventListener("unhandledrejection",e=>__err.push("REJ "+e.reason)); for(const k of ["error","warn"]){ const o=console[k]; console[k]=(...a)=>{ __err.push(k+" "+a.join(" ").slice(0,300)); o(...a); }; } }';
  p.goto=async u=>{ await rq('POST',B+'/url',{url:u}); await ex(hook); }; p.reload=async()=>{ await rq('POST',B+'/refresh',{}); await ex(hook); };

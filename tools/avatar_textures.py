@@ -24,7 +24,7 @@ def grey_hair_f009(im):
     m*=1-np.asarray(f.filter(ImageFilter.GaussianBlur(w/90))).astype(float)/255
     g=np.clip(lum(a)[...,None]*1.0+68,0,225)*np.array([1,.985,.965]); m=m[...,None]
     return Image.fromarray((a*(1-m)+g*m).astype(np.uint8))
-L=[('Professions/Medical_Female_01','f152'),('Professions/Medical_Female_02','f153'),('Professions/Medical_Male_01','m152'),('Professions/Medical_Male_04','m162'),('Adults/Female_Adult_09','f009'),('Adults/Male_Adult_13','m010')]
+L=[('Professions/Medical_Female_01','f152'),('Professions/Medical_Female_02','f153'),('Professions/Medical_Male_01','m152'),('Professions/Medical_Male_04','m162'),('Adults/Female_Adult_09','f009'),('Adults/Male_Adult_13','m010'),('Adults/Female_Adult_01','f001')]
 for d,_ in L:
     T=f'{A}/Avatars/{d}/Textures'
     for f in sorted(os.listdir(T)):

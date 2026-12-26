@@ -4,6 +4,10 @@ const V=()=>new T.Vector3(), Q=()=>new T.Quaternion();
 const loader=new T.GLTFLoader(), texl=new T.TextureLoader();
 const libs={}, files={}, texc={};
 export const laser={uLaser:{value:new T.Vector4(0,0,0,0)}}; // x, y, z, an
+// Lichtvisier der Röntgenröhre: uFo = Brennfleck (w: an), uFx = halbe Feldgröße / Abstand, Kippung
+export const feldU={uFo:{value:new T.Vector4(0,0,0,0)},uFx:{value:new T.Vector4(.1,.1,0,0)}};
+export const FELD={kopf:'\nuniform vec4 uFo,uFx;',code:`
+ if(uFo.w>.5){ vec3 q=vWP-uFo.xyz; float cw=cos(uFx.z),sw=sin(uFx.z),t=dot(q,vec3(0.,-cw,-sw)); if(t>.3){ vec2 p=vec2(q.x,dot(q,vec3(0.,sw,-cw)))/t; vec2 a=smoothstep(uFx.xy+.0011,uFx.xy-.0011,abs(p)); float k=smoothstep(.0007,.0016,min(abs(p.x),abs(p.y))); outgoingLight+=diffuseColor.rgb*vec3(.95,.86,.52)*a.x*a.y*(k*1.1-.35*(1.-k)); } }`};
 export const loadLib=sex=>libs[sex]=libs[sex]||ladeLib(sex); // Versprechen merken, sonst lädt jede Figur dieselbe Datei erneut
 async function ladeLib(sex){
   const b=await (await fetch(`assets/char/anim_${sex}.bin`)).arrayBuffer(), dv=new DataView(b), n=dv.getUint32(0,true);
@@ -30,8 +34,8 @@ export class Figur{
       if(o.isMesh){ o.castShadow=true; o.receiveShadow=true; o.frustumCulled=false; f.meshes.push(o); const mk=q=>{ const n=q.name, op=/opacity/.test(n), body=/body/.test(n);
         const p=new T.MeshStandardMaterial({name:n,map:tex(n+'_color',true),roughness:body?.82:op?.7:.58,metalness:0,envMapIntensity:1});
         if(!op){ p.normalMap=tex(n+'_normal'); p.normalScale.set(.8,.8); } else { p.alphaTest=.42; p.side=T.DoubleSide; }
-        p.onBeforeCompile=s=>{ s.uniforms.uLaser=laser.uLaser; s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;').replace('#include <fog_vertex>','#include <fog_vertex>\nvWP=(modelMatrix*vec4(transformed,1.)).xyz;');
-          s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vWP; uniform vec4 uLaser;').replace('#include <opaque_fragment>',LASER+'\n#include <opaque_fragment>'); };
+        p.onBeforeCompile=s=>{ Object.assign(s.uniforms,feldU,{uLaser:laser.uLaser}); s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;').replace('#include <fog_vertex>','#include <fog_vertex>\nvWP=(modelMatrix*vec4(transformed,1.)).xyz;');
+          s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vWP; uniform vec4 uLaser;'+FELD.kopf).replace('#include <opaque_fragment>',LASER+FELD.code+'\n#include <opaque_fragment>'); };
         p.customProgramCacheKey=()=>'fig'+op; f.mats.push(p); return p; };
         o.material=Array.isArray(o.material)?o.material.map(mk):mk(o.material); } });
     f.morph=f.meshes.filter(o=>o.morphTargetDictionary); 
@@ -45,7 +49,7 @@ export class Figur{
     if(this.curN===n&&loop){ this.cur.timeScale=speed; return; } const a=this.act(n); a.reset(); a.timeScale=speed; a.setLoop(loop?T.LoopRepeat:T.LoopOnce); a.clampWhenFinished=true; a.time=at; a.enabled=true; a.setEffectiveWeight(1); a.play();
     if(this.cur&&this.cur!==a){ this.cur.crossFadeTo(a,fade,false); } this.cur=a; this.curN=n; return a.getClip().duration/speed; }
   setEnv(t,k=1){ if(this.env===t) return; this.env=t; for(const m of this.mats){ m.envMap=t; m.envMapIntensity=k; m.needsUpdate=!m._e; m._e=1; } }
-  hand(s,p,dir,ruecken){ const k=this.ik[s]; if(p){ k.p.copy(p); k.to=1; k.dir=dir||null; k.back=ruecken; } else k.to=0; } // dir: Fingerrichtung, ruecken: Richtung des Handrückens
+  hand(s,p,dir,ruecken){ const k=this.ik[s]; k.ell=null; if(p){ k.p.copy(p); k.to=1; k.dir=dir||null; k.back=ruecken; } else k.to=0; } // dir: Fingerrichtung, ruecken: Richtung des Handrückens
   hands(p){ this.hand('L',p); this.hand('R',p); }
   wpos(b,out=V()){ return this.bones[b].getWorldPosition(out); }
   update(dt){
@@ -55,7 +59,7 @@ export class Figur{
       const d=Q().setFromAxisAngle(up,h.yaw).multiply(Q().setFromAxisAngle(rt,h.pitch)).multiply(Q().setFromAxisAngle(fw,h.roll)); rotW(H,d); }
     const kn=this.knieZiel||0; this.knie=(this.knie||0)+(kn-(this.knie||0))*Math.min(1,dt*4); if(this.knie>.01){ m.updateWorldMatrix(true,true); const rt=V().set(1,0,0).applyQuaternion(this.obj.quaternion); for(const s of ['L','R']){ rotW(this.bones[s+'_Thigh'],Q().setFromAxisAngle(rt,-.42*this.knie)); this.bones[s+'_Thigh'].updateWorldMatrix(false,true); rotW(this.bones[s+'_Calf'],Q().setFromAxisAngle(rt,.80*this.knie)); } }
     if(this.beine&&this.beine.w>0){ const g=this.beine; m.updateWorldMatrix(true,true); for(const s of ['L','R']){ const a=this.bones[s+'_Thigh'],b=this.bones[s+'_Calf'],c=this.bones[s+'_Foot']; const ri=(x,y,z)=>{ const d=y.getWorldPosition(V()).sub(x.getWorldPosition(V())).normalize(); rotW(x,Q().slerp(Q().setFromUnitVectors(d,z),g.w)); x.updateWorldMatrix(false,true); }; ri(a,b,g.ober); ri(b,c,g.unter); } }
-    for(const s of ['L','R']){ const k=this.ik[s]; const nah=k.to&&this.wpos(s+'_UpperArm').distanceTo(k.p)<.66?1:0; k.w+=(nah-k.w)*Math.min(1,dt*7); // nur greifen, was erreichbar ist
+    for(const s of ['L','R']){ const k=this.ik[s]; const nah=k.to&&(k.ell||this.wpos(s+'_UpperArm').distanceTo(k.p)<.66)?1:0; k.w+=(nah-k.w)*Math.min(1,dt*7); // nur greifen, was erreichbar ist
       if(k.w>.01) this.solve(s,k.p,k.w); }
     this.blink-=dt; let b=0; if(this.blink<.16) b=1-Math.abs(this.blink-.08)/.08; if(this.blink<0) this.blink=2+Math.random()*4; if(this.closeEyes) b=1;
     const talk=this.speak>0?(.35+.35*Math.sin(this.t*17)+.3*Math.sin(this.t*29+1)):0; this.speak=Math.max(0,this.speak-dt);
@@ -71,7 +75,7 @@ export class Figur{
     c.getWorldPosition(C); rotW(a,Q().setFromUnitVectors(C.sub(A).normalize(),t.clone().sub(A).normalize())); a.updateWorldMatrix(false,true);
     // Ellenbogen zur natürlichen Seite drehen
     b.getWorldPosition(B); const n=t.clone().sub(A).normalize(); const e=B.clone().sub(A); e.addScaledVector(n,-e.dot(n)); const p=pole.addScaledVector(n,-pole.dot(n)); if(e.lengthSq()>1e-5&&p.lengthSq()>1e-5){ e.normalize();p.normalize(); let an=Math.acos(T.MathUtils.clamp(e.dot(p),-1,1)); if(V().crossVectors(e,p).dot(n)<0) an=-an; rotW(a,Q().setFromAxisAngle(n,an*w)); a.updateWorldMatrix(false,true); }
-    const k=this.ik[s]; if(k.dir){ const g=q=>this.bones[s+'_Finger'+q].getWorldPosition(V()), h=c.getWorldPosition(V()); const f=g(2).sub(h).normalize(), z=g(1).sub(g(4)); const bk=V().crossVectors(f,z).multiplyScalar(s==='R'?1:-1).normalize(); const B0=basis(f,bk),B1=basis(k.dir.clone().normalize(),k.back.clone()); const dq=Q().setFromRotationMatrix(B1.multiply(B0.invert())); rotW(c,Q().slerp(dq,w)); c.updateWorldMatrix(false,true); }
+    const k=this.ik[s]; if(k.ell){ const zi=(x,y,z)=>{ const o=x.getWorldPosition(V()); rotW(x,Q().slerp(Q().setFromUnitVectors(y.getWorldPosition(V()).sub(o).normalize(),z.clone().sub(o).normalize()),w)); x.updateWorldMatrix(false,true); }; zi(a,b,k.ell); zi(b,c,tgt); } if(k.dir){ const g=q=>this.bones[s+'_Finger'+q].getWorldPosition(V()), h=c.getWorldPosition(V()); const f=g(2).sub(h).normalize(), z=g(1).sub(g(4)); const bk=V().crossVectors(f,z).multiplyScalar(s==='R'?1:-1).normalize(); const B0=basis(f,bk),B1=basis(k.dir.clone().normalize(),k.back.clone()); const dq=Q().setFromRotationMatrix(B1.multiply(B0.invert())); rotW(c,Q().slerp(dq,w)); c.updateWorldMatrix(false,true); }
   }
 }
 const basis=(f,b)=>{ const x=V().crossVectors(b,f).normalize(), y=V().crossVectors(f,x); return new T.Matrix4().makeBasis(x,y,f); };
