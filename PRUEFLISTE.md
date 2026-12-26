@@ -1,4 +1,50 @@
-# Prüfliste Stufe A
+# Prüfliste
+
+1. [Rekonstruktion](#rekonstruktion-ct)
+2. [Röntgen Hand](#röntgen-hand)
+3. [Stufe A](#stufe-a)
+
+Alles in dieser Liste wurde ausgeführt, in Chromium und WebKitGTK mit Software-Grafik. Ein echtes iPhone oder iPad war nicht dabei.
+
+# Rekonstruktion CT
+
+| Prüfung | Ergebnis |
+|---|---|
+| Rechnerisch: 10° Drehung, Maße in mm, rechts und links in allen Ebenen (`mpr_mess.mjs`) | 54 von 54 |
+| Bewertung: jede Serie perfekt und mit jedem Fehler einzeln (`mpr_wert.mjs`) | 474 von 474 |
+| Schädel richtig: Chromium 1180 × 820, 844 × 390, WebKit 390 × 844, 820 × 1180 | je 100 |
+| Schädel, koronar 10° schief | Serie 55, gesamt 89 |
+| Nebenhöhlen richtig: Chromium 1024 × 768, 844 × 390, WebKit 820 × 1180 | je 100 |
+| Nebenhöhlen Stufe 4, koronar 12° schief, 390 × 844 | Serie 55, gesamt 85 |
+| Felsenbein richtig: Chromium 390 × 844, WebKit 844 × 390 | je 100 |
+| Felsenbein links axial 20° schief | Serie 55, gesamt 89 |
+| Felsenbein, Seite vertauscht benannt | Serie 35, gesamt 84 |
+| Pflicht im CT-Fall: Versand bleibt ohne fertige Rekonstruktion gesperrt | ok |
+| Neuladen mitten in der Rekonstruktion | Stand bleibt |
+
+Behoben: Endlosschleife in der Auswertung, kleiner Kasten ließ sich auf dem Handy nicht verschieben, Bildfeld der Musterlösung schnitt den Schädel an, Lob trotz unbrauchbarer Serie, Vergleichsbilder zeigten verschiedene Stellen.
+
+# Röntgen Hand
+
+| Prüfung | Ergebnis |
+|---|---|
+| Bild und Bewertung passen zum Fehler, jeder Fehler einzeln (`roe_fehler.mjs`) | 98 von 98 |
+| Knochen zählen: 27 (8 Handwurzel, 5 Mittelhand, 14 Finger), d.-p. R und L, schräg R und L | 4 × 27 |
+| Beschriftung antippen, vier Bilder zu 124 Tipps | 496 von 496 |
+| Ganzer Fall richtig: Chromium 900 × 600 (Mann), WebKit 844 × 390 und 390 × 844 | je 100 |
+| Hand 15° verdreht, erkannt und wiederholt | 97, eine Wiederholung |
+| Viele Ablauffehler ohne geklärte Indikation | 76, nicht bestanden |
+| Metall vergessen, unnötige Rückfrage | 65 |
+
+## Noch nicht geprüft
+
+- Echtes iPhone und iPad: Bildrate, Ton, Speicher.
+- Orbitomeatallinie, harter Gaumen und Bogengangsebene sind selbst ausgemessen. Eine Fachperson hat sie nicht geprüft.
+- Röntgen Stufe 4 mit Zeitlimit von Anfang bis Ende. Gips und Kind fehlen, weil es dafür noch keine freien echten Daten im Spiel gibt.
+- Vollbild, Zwei-Finger-Zoom, Rückgängig und „Vorher“ im Arbeitsplatz einzeln.
+
+
+# Stufe A
 
 Geprüft am 26.12.2026. Alles in dieser Liste wurde wirklich ausgeführt. Was nicht geprüft werden konnte, steht unten.
 

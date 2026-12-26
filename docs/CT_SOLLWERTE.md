@@ -14,4 +14,4 @@ https://www.bundesaerztekammer.de/fileadmin/user_upload/BAEK/Themen/Qualitaetssi
 | Thorax (34) | Lunge ≤ 1,2 mm; MIP 5–10 mm; Mediastinum ≤ 3 mm | ≤ 0,9 / ≤ 5 / ≤ 3 mm | Lunge −600 bis −300 / 1200–2000; Mediastinum 30–60 / 300–500 |
 
 Lagerung Schädel (9): Schichtneigung parallel zur Orbitomeatallinie, exakt seitensymmetrisch.
-Nicht in der Leitlinie: Schichtdicke der Knochenserie am Hirnschädel. Im Spiel gilt ≤ 2 mm, markiert als „noch nicht geprüft“.
+Nicht in der Leitlinie: Schichtdicke der Knochenserie am Hirnschädel. Im Spiel zählen 0,6–3 mm als richtig (angelehnt an basal ≤ 3 mm), empfohlen werden 2 mm. Noch nicht fachlich geprüft.

@@ -32,6 +32,7 @@ export function slice(kern,plane,idx,thick,q,out){
   if(q.metal) addMetal(out,plane,idx,thick,q);
   return out; }
 // Metallartefakt: Projektion zweier Metallteile (Ohrringe) in 180 Winkeln, Strahlaufhärtungsfehler, gefilterte Rückprojektion des Fehlers
+export const metallfeld=()=>metalField(); export const MZ_METALL=30;
 let MA; const MP=[[22,222],[318,214]], MZ=30;
 function metalField(){ if(MA) return MA; const A=180,D=560,sino=new Float32Array(A*D),c=Math.cos,s=Math.sin; for(let a=0;a<A;a++){ const t=a*Math.PI/A; for(let d=0;d<D;d++){ let p=0; for(const [x,y] of MP){ const u=(x-CX)*c(t)+(y-CY)*s(t)-(d-D/2); if(Math.abs(u)<4) p+=2*Math.sqrt(16-u*u); } sino[a*D+d]=p>0?-(p*p*1.1+p*7*Math.pow((Math.sin(a*127.1+3.7)*43758.5453%1+1)%1,3)):0; } }
   const f=new Float32Array(A*D); for(let a=0;a<A;a++) for(let d=0;d<D;d++){ let r=0; for(let k=-40;k<=40;k++){ const e=d-k; if(e<0||e>=D) continue; const v=sino[a*D+e]; if(v) r+=v*(k===0?.25:k&1?-1/(Math.PI*Math.PI*k*k):0); } f[a*D+d]=r; }
