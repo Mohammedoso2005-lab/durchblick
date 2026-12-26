@@ -1,112 +1,77 @@
 # Prüfliste
 
-1. [Rekonstruktion](#rekonstruktion-ct)
-2. [Röntgen Hand](#röntgen-hand)
-3. [Stufe A](#stufe-a)
+Stand 26.12.2026. Alles hier wurde ausgeführt, in Chromium und WebKitGTK mit Software-Grafik. **Ein echtes iPhone oder iPad war nicht dabei.**
+Ältere Prüfungen vor dem Umbau stehen in `archiv/roentgen/PRUEFLISTE_ALT.md`.
 
-Alles in dieser Liste wurde ausgeführt, in Chromium und WebKitGTK mit Software-Grafik. Ein echtes iPhone oder iPad war nicht dabei.
+## Jeder Fall geführt, ohne Vorwissen
 
-# Rekonstruktion CT
+Ein Testspieler tippt nur auf blinkende Knöpfe, „Hinlaufen“ und den gelben Knopf (`blind.cjs`). So zeigt sich, ob auch Anfänger durchkommen.
 
-| Prüfung | Ergebnis |
-|---|---|
-| Rechnerisch: 10° Drehung, Maße in mm, rechts und links in allen Ebenen (`mpr_mess.mjs`) | 54 von 54 |
-| Bewertung: jede Serie perfekt und mit jedem Fehler einzeln (`mpr_wert.mjs`) | 474 von 474 |
-| Schädel richtig: Chromium 1180 × 820, 844 × 390, WebKit 390 × 844, 820 × 1180 | je 100 |
-| Schädel, koronar 10° schief | Serie 55, gesamt 89 |
-| Nebenhöhlen richtig: Chromium 1024 × 768, 844 × 390, WebKit 820 × 1180 | je 100 |
-| Nebenhöhlen Stufe 4, koronar 12° schief, 390 × 844 | Serie 55, gesamt 85 |
-| Felsenbein richtig: Chromium 390 × 844, WebKit 844 × 390 | je 100 |
-| Felsenbein links axial 20° schief | Serie 55, gesamt 89 |
-| Felsenbein, Seite vertauscht benannt | Serie 35, gesamt 84 |
-| Pflicht im CT-Fall: Versand bleibt ohne fertige Rekonstruktion gesperrt | ok |
-| Neuladen mitten in der Rekonstruktion | Stand bleibt |
+| Fall | Ergebnis | Konsolenfehler |
+|---|---|---|
+| CT Thorax nativ | 100, Level 2 | 0 |
+| CT Schädel (390 × 844, Touch) | 100 | 0 |
+| CT Lendenwirbelsäule | 100 | 0 |
+| CT Thorax mit Kontrastmittel | 100 | 0 |
+| CT Nieren | 100 | 0 |
+| CT Leber | 100 | 0 |
+| CT-Angiografie | 100 | 0 |
+| CT Pankreas | 100 | 0 |
 
-Behoben: Endlosschleife in der Auswertung, kleiner Kasten ließ sich auf dem Handy nicht verschieben, Bildfeld der Musterlösung schnitt den Schädel an, Lob trotz unbrauchbarer Serie, Vergleichsbilder zeigten verschiedene Stellen.
+## Ganze Fälle mit gezieltem Testspieler
 
-# Röntgen Hand
-
-| Prüfung | Ergebnis |
-|---|---|
-| Bild und Bewertung passen zum Fehler, jeder Fehler einzeln (`roe_fehler.mjs`) | 98 von 98 |
-| Knochen zählen: 27 (8 Handwurzel, 5 Mittelhand, 14 Finger), d.-p. R und L, schräg R und L | 4 × 27 |
-| Beschriftung antippen, vier Bilder zu 124 Tipps | 496 von 496 |
-| Ganzer Fall richtig: Chromium 900 × 600 (Mann), WebKit 844 × 390 und 390 × 844 | je 100 |
-| Hand 15° verdreht, erkannt und wiederholt | 97, eine Wiederholung |
-| Viele Ablauffehler ohne geklärte Indikation | 76, nicht bestanden |
-| Metall vergessen, unnötige Rückfrage | 65 |
-
-## Noch nicht geprüft
-
-- Echtes iPhone und iPad: Bildrate, Ton, Speicher.
-- Orbitomeatallinie, harter Gaumen und Bogengangsebene sind selbst ausgemessen. Eine Fachperson hat sie nicht geprüft.
-- Röntgen Stufe 4 mit Zeitlimit von Anfang bis Ende. Gips und Kind fehlen, weil es dafür noch keine freien echten Daten im Spiel gibt.
-- Vollbild, Zwei-Finger-Zoom, Rückgängig und „Vorher“ im Arbeitsplatz einzeln.
-
-
-# Stufe A
-
-Geprüft am 26.12.2026. Alles in dieser Liste wurde wirklich ausgeführt. Was nicht geprüft werden konnte, steht unten.
-
-**Umgebung:** Chromium (Playwright, mit Touch) und WebKitGTK 2.52.6 über WebKitWebDriver, beide mit Software-Grafik. Playwright-WebKit ließ sich nicht installieren (Host gesperrt).
-Die Durchgänge liefen mit vierfacher Spielzeit, einer in Echtzeit. Ein Testspieler läuft und tippt wie ein Mensch.
-
-## Komplette Durchgänge
-
-| Lauf | Browser, Größe | Fall | Ergebnis |
+| Lauf | Gerät | Ergebnis | Konsolenfehler |
 |---|---|---|---|
-| Richtig | Chromium 390 × 844 (iPhone hoch) | falsches Geburtsdatum | 100, bestanden |
-| Richtig | Chromium 844 × 390 (iPhone quer) | Fragestellung fehlt | 100, bestanden |
-| Richtig | Chromium 820 × 1180 (iPad hoch), Mann | Indikation fehlt | 100, bestanden |
-| Richtig | Chromium 1180 × 820 (iPad quer), Prüfungsmodus | vollständig | 100, bestanden |
-| Richtig | Chromium 844 × 390, Echtzeit, 2:25 min | vollständig | 100, bestanden |
-| Richtig | WebKit 447 × 760 (schmaler ging das Fenster nicht) | vollständig | 100, bestanden |
-| Richtig | WebKit 844 × 390, Mann | Fragestellung fehlt | 100, bestanden |
-| Richtig | WebKit 820 × 1140 | falsches Geburtsdatum | 100, bestanden |
-| Richtig | WebKit 1180 × 760, Mann | Indikation fehlt | 100, bestanden |
-| 7 Fehler | Keine Klärung, keine Hände, Ja/Nein-Frage, Metall, nicht erklärt, nicht gestützt, Seite nicht erfragt | Indikation fehlt | 66, nicht bestanden |
-| 12 Fehler | Geburtsdatum übersehen, Kopf schief, ohne Band, Knierolle und Durchsage, 410 mAs, keine Knochenserie, Fenster nicht geprüft, „eilt nicht“, Diagnose gesagt, nicht gewischt, keine Hände | falsches Geburtsdatum | 36, nicht bestanden |
-| 5 Fehler | Unnötige Rückfrage, Tür offen, Abbruch, Bereich und mAs zu klein, Wiederholung | vollständig | 92, bestanden |
-| 3 Fehler | Kein Abgleich, Bereich abgeschnitten, nicht gemeldet | falsches Geburtsdatum | 81, nicht bestanden (Identität) |
+| Nieren, geführt | **WebKit**, 390 × 844 | 100 | 0 |
+| Angiografie, Prüfung | Chromium, 844 × 390 quer | 100 | 0 |
+| Schädel, Prüfung | Chromium, 900 × 600 | 100 | 0 |
+| Leber, selbstständig | Chromium, 820 × 1180 (iPad hoch) | 100 | 0 |
+| Thorax mit Kontrastmittel, selbstständig | Chromium, 1180 × 820 (iPad quer) | 100 | 0 |
+
+## Mit absichtlichen Fehlern
+
+Das Spiel hat jeden dieser Fehler einzeln im Feedback genannt.
+
+| Lauf | Eingebaute Fehler | Ergebnis |
+|---|---|---|
+| Pankreas | Geburtsdatum übersehen, kein Abgleich, keine Hände, schief gelagert, Metall, Kontrastmittelrisiko ungeklärt, Schmerz am Zugang ignoriert, Diagnose gesagt | 68, nicht bestanden |
+| Leber | Nicht erklärt, Tür offen, Arme unten, keine Knierolle, 420 mAs, Stelle dreimal verfehlt, nicht gemeldet, nicht gewischt | 67, nicht bestanden |
+| Thorax mit Kontrastmittel | Indikation fehlt, Ja/Nein-Frage, Abbruch, Bereich zu kurz, 140 kV, keine Hände danach | 76, nicht bestanden |
+| Lendenwirbelsäule | Nicht gestützt, nicht gemeldet, keine Ansage, unscharfes Bild freigegeben | 89, bestanden |
+| Angiografie | Unnötige Rückfrage, Zugang nicht geprüft, 60 mAs | 92, bestanden |
+| Thorax nativ | Rekonstruktion: Winkel, Kernel, Dicke, Bereich, Fenster, Name falsch | 93, Rekonstruktion 69 |
 
 ## Funktionen
 
 | Bereich | Geprüft | Ergebnis |
 |---|---|---|
-| Menü | Lern- und Prüfungsmodus, Hilfe, Einstellungen, Lizenzen, Figurwahl, Löschen | ok |
-| Speichern | Neuladen mitten im Fall, an der Konsole, kaputter Spielstand, Neustart, Abbruch ins Menü | ok |
-| Pause | Zeit steht, Einstellungen und zurück, Esc | ok |
-| Touch | Laufen, gleichzeitig laufen und drehen, Loslassen, Seitwärts | ok |
-| Räume | Flur, Wartebereich, CT-Raum, Schaltraum, alle Türen und Spender | ok |
-| Kollision | 15 s Zufallslauf, 579 Messpunkte: nie in Wand oder Möbel, nie außerhalb | ok |
-| Pult | Tisch in 4 Richtungen, Kopf in 6 Richtungen, Laser, Nullen, Band, Knierolle, 3 Ansichten | ok |
-| Sperren | Tisch zu hoch, Nullen ohne Laser, Nullen neben dem Kopf, Kopf mit Band drehen, leerer Tisch | ok |
-| Konsole | Falsche Person, Lagerung, Protokoll, unnötige Wiederholung, falsches Ziel im PACS | ok |
-| Betrachter | 17 Knöpfe, axial, koronar, sagittal, Messen, Namen Deutsch und Latein | ok |
-| Konsolenmeldungen | alle Läufe | 0 Fehler. 1 Warnung, die nur die Software-Grafik auslöst |
-| Ladezeit | lokal bis zum Menü | ca. 6 s, 16 MB. CT-Daten (11 + 15 MB) laden danach |
+| Menü (`menue.cjs`) | Hilfe, Einstellungen, Quellen, Figurwahl, gesperrte Fälle, Freischalten, Level, Pause, Fortsetzen, Neustart, kaputter Spielstand, Löschen | ok |
+| Falsche Eingaben (`falsch.cjs`) | Pult, Person, Lagerung, Protokoll, Kontrastmittel, Ansage, Zugang, Bildkontrolle, Befund, PACS | ok |
+| Touch (`touch.cjs`) | Laufen, gleichzeitig drehen, loslassen, seitwärts | ok |
+| Räume (`raum.cjs`) | 20 Ziele, alle Türen, 12 s Zufallslauf: nie in Wand oder Möbel | ok |
+| Kamera (`kamera.cjs`) | 6 Stellen, 4 Richtungen, Bilder angesehen | ok nach Korrektur |
+| Rechnen (`mpr_mess.mjs`) | Winkel, Maße, Seiten | 54 von 54 |
+| Bewertung Schädel, NNH, Felsenbein (`mpr_wert.mjs`) | perfekt und jeder Fehler einzeln | 474 von 474 |
+| Bewertung Körperfälle (`koerper_wert.mjs`) | perfekt und jeder Fehler einzeln | 792 von 792 |
 
-## Medizinische Bilder
+## In dieser Runde gefunden und behoben
 
-Gesehen und als vorhanden beurteilt: Hirnfurchen, Seitenventrikel, dritter und vierter Ventrikel, Basalganglien, Kleinhirn, Felsenbein, Mastoidzellen, Diploe. Rechts und links stimmen (radiologische Ansicht).
-Fehlbilder gesehen: Rauschen, Bewegung (Doppelkontur), Metallstreifen, Schieflage, abgeschnittener Bereich.
-Eine Prüfung durch eine Fachperson steht aus.
-
-## Behobene Schwächen
-
-1. Seite fror bei der Wegsuche bis zu 60 s ein.
-2. Topogramm war schwarz, wenn die Nullposition falsch war.
-3. Offene CT-Tür schob sich durch den Desinfektionsspender.
-4. Beine gingen beim Hinlegen durch den Tisch.
-5. MTR griff beim Stützen ins Leere.
-6. Metall- und Bewegungsartefakte waren kaum sichtbar.
-7. Fehlender Identitätsabgleich galt trotzdem als bestanden.
-8. Unnötige Rückfrage gab keinen Punktabzug.
-9. Bewegungsdaten wurden dreifach geladen (30 statt 16 MB).
-10. Hinweise verdeckten den Auftragstext. Schieberegler im Betrachter war in WebKit fast unsichtbar.
+1. Wände und Schränke im CT-Raum zeigten Dreiecke. Die Lichtkarte passte bei 34 % der Fläche nicht zum Modell. Neu berechnet, jetzt praktisch 0 %.
+2. Bildfläche beim Suchen war rund 85 px zu hoch und ragte unten aus dem Schirm.
+3. Flussrate 3 ml/s galt am Bauch als richtig. Die CT-Leitlinie nennt 3,7 bis 6,3 ml/s.
+4. Kamera steckte in Schränken und zeigte graue Flächen.
+5. Pultansicht „Von oben“ zeigte den Körper kaum, „Seite“ war verdeckt.
+6. CT-Bilder standen klein in leerer Luft. Sie füllen jetzt das Feld.
+7. Knopf „Zeig mir die richtige Höhe“ war unlesbar.
+8. Wandtafel im Schaltraum war von ihrer Rückplatte verdeckt.
+9. Knochenfenster der Wirbelsäule war zu dunkel.
+10. „Herr Brandt lagern“ heißt jetzt „Herrn Brandt lagern“.
+11. Scan war möglich, obwohl der Tisch 23 cm zu tief stand. Die gesuchte Stelle lag dann außerhalb des Bildes. Jetzt fährt der Tisch zu tief nicht mehr in den Ring.
+12. Durch diese Sperre riet die Führung am Fallende kurzzeitig zu einem gesperrten Knopf. Der blinde Lauf fand es, die Reihenfolge ist gedreht.
 
 ## Nicht geprüft
 
-- Echtes iPhone oder iPad: Bildrate, Safe Area, Ton, Stimmen, Speicherverbrauch.
-- Klang: Die Töne laufen ohne Fehler, angehört hat sie niemand.
-- Bildrate auf echter Grafikhardware. In Software liefen verkleinerte Bilder flüssig, volle Auflösung nicht.
+- Echtes iPhone und iPad: Bildrate, Ton, Stimmen, Speicher.
+- Klang hat niemand angehört.
+- Keine Fachperson hat Bilder, Befundstellen und Texte geprüft.
+- Dosis-Referenzwerte (DRW 2022) stammen aus Sekundärquellen. Das Originaldokument war gesperrt.

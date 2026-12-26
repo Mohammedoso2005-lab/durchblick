@@ -59,7 +59,7 @@ Wichtig: Nach jeder Änderung an der Geometrie eines Raums muss sein Licht neu b
 python3 -m http.server 8123 --bind 127.0.0.1
 SHOTS=ordner node tools/test/blind.cjs '{"id":"niere"}'          # tippt nur auf blinkende Knöpfe
 SHOTS=ordner node tools/test/lauf.cjs '{"id":"leber","grad":2,"shots":1}'   # Testspieler, auch mit Fehlern
-node tools/test/menue.cjs       # ebenso falsch, raum, touch
+node tools/test/menue.cjs       # ebenso falsch (Teil 1 oder 2), raum, touch
 node tools/test/koerper_wert.mjs  # ebenso mpr_mess, mpr_wert
 ```
 
