@@ -21,8 +21,12 @@ function makeClip(lib,name,kY){
     for(let i=0;i<3;i++) pos[f*3+i]=dv.getFloat32(o+i*4,true)*(i==1?kY:1);
     for(let i=0;i<4;i++) rq[f*4+i]=dv.getFloat32(o+12+i*4,true);
     for(let b=0;b<B;b++) for(let i=0;i<4;i++) qs[b][f*4+i]=dv.getInt16(o+28+b*8+i*2,true)/32767; }
+  // Gehen: Die Figur bewegt das Spiel. Der Weg im Clip muss raus, sonst läuft der Körper voraus und springt je Schleife zurück. Der Rest zwischen letztem und erstem Bild wird verteilt.
+  if(name.startsWith('walk_')&&name!=='walk_start'){ const L=F-1; for(let i=0;i<3;i++){ const w=pos[L*3+i]-pos[i]; for(let f=0;f<F;f++) pos[f*3+i]-=w*f/L; } const e=new T.Quaternion(),a=Q(),z=Q(),k=Q(); for(const A of [rq,...qs]){ a.fromArray(A,0).normalize(); z.fromArray(A,L*4).normalize(); if(a.dot(z)<0) a.set(-a.x,-a.y,-a.z,-a.w); const d=z.clone().invert().multiply(a); for(let f=0;f<F;f++){ k.fromArray(A,f*4).normalize().multiply(Q().copy(e).slerp(d,f/L)).toArray(A,f*4); } } }
+  // Aufstehen und Hinsetzen: Den Weg der Hüfte trägt die Figur selbst (siehe update), so gibt es am Ende kein Zurückrutschen.
+  let weg=null; if(name==='sit_stand_up_chair_01'||name==='sit_down_chair_01'){ weg=new Float32Array(F*2); for(let f=0;f<F;f++){ weg[f*2]=pos[f*3]; weg[f*2+1]=pos[f*3+2]; pos[f*3]=pos[f*3+2]=0; } }
   const tr=[new T.VectorKeyframeTrack('Bip01.position',times,pos),new T.QuaternionKeyframeTrack('Bip01.quaternion',times,rq),...lib.names.map((n,b)=>new T.QuaternionKeyframeTrack(san(n)+'.quaternion',times,qs[b]))];
-  const k=new T.AnimationClip(name,-1,tr); k.move=c.move; return k;
+  const k=new T.AnimationClip(name,-1,tr); k.move=c.move; k.weg=weg; return k;
 }
 function tex(n,srgb){ const k=n; if(!texc[k]){ const t=texl.load(`assets/char/${n}.webp`); t.flipY=false; if(srgb)t.colorSpace=T.SRGBColorSpace; t.anisotropy=4; t.wrapS=t.wrapT=T.RepeatWrapping; texc[k]=t; } return texc[k]; }
 export class Figur{
@@ -56,6 +60,7 @@ export class Figur{
   wpos(b,out=V()){ return this.bones[b].getWorldPosition(out); }
   update(dt){
     this.t+=dt; this.mixer.update(dt); const m=this.model;
+    const wg=this.cur&&this.cur.getClip().weg; if(wg){ const q=Math.min(wg.length/2-1,this.cur.time*this.lib.fps),i=Math.min(wg.length/2-2,q|0),k=q-i,x=wg[i*2]+(wg[i*2+2]-wg[i*2])*k,z=wg[i*2+1]+(wg[i*2+3]-wg[i*2+1])*k; if(this.wegN!==this.cur){ this.wegN=this.cur; this.wx=this.wz=0; } const dx=x-this.wx,dz=z-this.wz,r=this.obj.rotation.y; this.wx=x; this.wz=z; this.obj.position.x+=Math.cos(r)*dx+Math.sin(r)*dz; this.obj.position.z+=Math.cos(r)*dz-Math.sin(r)*dx; } else this.wegN=null;
     const H=this.bones.Head,N=this.bones.Neck; const h=this.head;
     if(h.yaw||h.pitch||h.roll){ m.updateWorldMatrix(true,true); const up=V().set(0,1,0).applyQuaternion(this.obj.quaternion), fw=V().set(0,0,1).applyQuaternion(this.obj.quaternion), rt=V().crossVectors(up,fw);
       const d=Q().setFromAxisAngle(up,h.yaw).multiply(Q().setFromAxisAngle(rt,h.pitch)).multiply(Q().setFromAxisAngle(fw,h.roll)); rotW(H,d); }

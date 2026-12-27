@@ -47,6 +47,8 @@ Das Spiel hat jeden dieser Fehler einzeln im Feedback genannt.
 |---|---|---|
 | Menü (`menue.cjs`) | Hilfe, Einstellungen, Quellen, Figurwahl, gesperrte Fälle, Freischalten, Level, Pause, Fortsetzen, Neustart, kaputter Spielstand, Löschen | ok |
 | Falsche Eingaben (`falsch.cjs`) | Pult, Person, Lagerung, Protokoll, Kontrastmittel, Ansage, Zugang, Bildkontrolle, Befund, PACS | ok |
+| Laufen Bild für Bild (`gang.cjs`) | Allein, mit Patient, Arm in Arm, Kurven, „Hinlaufen“: kein Rücksprung, kein Stocken | ok |
+| Aufstehen, Hinlegen, Aufhelfen (`uebergang.cjs`) | Hüfte springt nie | ok |
 | Touch (`touch.cjs`) | Laufen, gleichzeitig drehen, loslassen, seitwärts | ok |
 | Räume (`raum.cjs`) | 20 Ziele, alle Türen, 12 s Zufallslauf: nie in Wand oder Möbel | ok |
 | Kamera (`kamera.cjs`) | 6 Stellen, 4 Richtungen, Bilder angesehen | ok nach Korrektur |
@@ -68,6 +70,9 @@ Das Spiel hat jeden dieser Fehler einzeln im Feedback genannt.
 10. „Herr Brandt lagern“ heißt jetzt „Herrn Brandt lagern“.
 11. Scan war möglich, obwohl der Tisch 23 cm zu tief stand. Die gesuchte Stelle lag dann außerhalb des Bildes. Jetzt fährt der Tisch zu tief nicht mehr in den Ring.
 12. Durch diese Sperre riet die Führung am Fallende kurzzeitig zu einem gesperrten Knopf. Der blinde Lauf fand es, die Reihenfolge ist gedreht.
+13. Beim Laufen lief der Körper der Spielfigur bis zu 1,5 m voraus und sprang bei jeder Schleife zurück, beim Patienten bis zu 1,3 m. Ursache: Die Bewegungsdaten enthielten den Weg noch einmal. Vom Nutzer gemeldet.
+14. Der Patient blieb in Kurven und an der Tür stehen und lief der Kamera ins Bild. Er geht jetzt gleichmäßig schräg neben der Spielfigur.
+15. Beim Aufstehen vom Stuhl rutschte der Patient 40 cm zurück, beim Aufstehen vom Tisch sprang er 74 cm zur Seite, beim Hinsetzen rutschte er 65 cm die Tischkante entlang.
 
 ## Nicht geprüft
 
